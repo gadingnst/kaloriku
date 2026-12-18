@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaloriKu · Riwayat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar" data-label="Header riwayat">
+    <div>
+      <p class="sub">12–18 Desember</p>
+      <h1>Riwayat</h1>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="card" data-label="Grafik kalori 7 hari">
+      <div class="row" style="margin-bottom:12px"><h2 style="margin:0">7 hari terakhir</h2><span class="small muted">rata-rata 1.875 kkal</span></div>
+      <div class="week">
+        <div class="col" data-label="Sabtu: 1.850 kkal"><div class="b" style="height:77px"></div>Sab</div>
+        <div class="col" data-label="Minggu: 2.240 kkal"><div class="b over" style="height:93px"></div>Min</div>
+        <div class="col" data-label="Senin: 1.920 kkal"><div class="b" style="height:80px"></div>Sen</div>
+        <div class="col" data-label="Selasa: 1.760 kkal"><div class="b" style="height:73px"></div>Sel</div>
+        <div class="col" data-label="Rabu: 2.130 kkal"><div class="b over" style="height:88px"></div>Rab</div>
+        <div class="col" data-label="Kamis: 1.980 kkal"><div class="b" style="height:82px"></div>Kam</div>
+        <div class="col" data-label="Jumat (hari ini): 1.245 kkal"><div class="b" style="height:52px;opacity:.55"></div><b style="color:var(--ink)">Jum</b></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--primary)"></i>Di bawah target 2.000</span><span><i style="background:var(--accent)"></i>Lewat target</span></div>
+    </section>
+
+    <section class="card day" id="detail" data-label="Detail kemarin">
+      <div class="row" style="margin-bottom:6px"><h3>Kamis, 17 Desember</h3><span class="chip">1.980 kkal</span></div>
+      <div class="meal">
+        <div class="thumb" style="background:#86561a">Roti<br>bakar</div>
+        <div class="info"><div class="name">Roti bakar cokelat keju</div><div class="small muted">Sarapan · 07.30</div><div class="small muted">P 9 · K 52 · L 14 g</div></div>
+        <div class="kcal">380 kkal</div>
+      </div>
+      <div class="meal">
+        <div class="thumb" style="background:#6e5020">Ayam<br>geprek</div>
+        <div class="info"><div class="name">Ayam geprek + nasi + es teh</div><div class="small muted">Makan siang · 12.15</div><div class="small muted">P 38 · K 110 · L 32 g</div></div>
+        <div class="kcal">890 kkal</div>
+      </div>
+      <div class="meal">
+        <div class="thumb" style="background:#4f7b3a">Gado-<br>gado</div>
+        <div class="info"><div class="name">Gado-gado lontong</div><div class="small muted">Makan malam · 19.05</div><div class="small muted">P 22 · K 78 · L 30 g</div></div>
+        <div class="kcal">710 kkal</div>
+      </div>
+    </section>
+
+    <section class="card day" data-label="Detail Rabu">
+      <div class="row"><h3>Rabu, 16 Desember</h3><span class="chip warn">2.130 kkal</span></div>
+      <p class="small muted" style="margin:6px 0 0">4 kali makan · lewat target 130 kkal</p>
+    </section>
+  </main>
+
+  <nav class="nav" data-label="Navigasi bawah">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>Hari ini</a>
+    <a href="scan.html" aria-label="Foto makanan"><span class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></a>
+    <a class="on" href="riwayat.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Riwayat</a>
+  </nav>
+</div>
+</body>
+</html>

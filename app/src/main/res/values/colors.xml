@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="brand_green">#2E7D4F</color>
+  <color name="brand_green_container">#B4F1C8</color>
+  <color name="brand_on_green_container">#00210F</color>
+  <color name="brand_orange">#E07A1F</color>
+  <color name="brand_orange_container">#FFDCC2</color>
+  <color name="brand_on_orange_container">#2E1500</color>
+  <color name="surface_light">#F6FBF4</color>
+  <color name="surface_dark">#101510</color>
+  <color name="over_target">#BA1A1A</color>
+</resources>

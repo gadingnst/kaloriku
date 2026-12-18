@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Theme.KaloriKu" parent="Theme.Material3.DayNight.NoActionBar">
+    <item name="colorPrimary">#98D5AD</item>
+    <item name="colorOnPrimary">#00391C</item>
+    <item name="colorPrimaryContainer">#11522B</item>
+    <item name="colorOnPrimaryContainer">@color/brand_green_container</item>
+    <item name="colorSecondary">#FFB77C</item>
+    <item name="colorSecondaryContainer">#6E3900</item>
+    <item name="colorOnSecondaryContainer">@color/brand_orange_container</item>
+    <item name="android:colorBackground">@color/surface_dark</item>
+    <item name="colorSurface">@color/surface_dark</item>
+    <item name="android:statusBarColor">@color/surface_dark</item>
+    <item name="android:windowLightStatusBar">false</item>
+  </style>
+</resources>

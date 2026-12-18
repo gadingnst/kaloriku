@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaloriKu · Foto makanan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar" data-label="Header scan">
+    <a class="iconbtn" href="index.html" aria-label="Kembali" id="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <h1 id="title" style="font-size:18px">Foto makanan</h1>
+    <span style="width:44px"></span>
+  </header>
+
+  <main class="content">
+
+    <!-- Step 1: camera -->
+    <section id="step-camera" data-label="Langkah 1: kamera">
+      <div class="viewfinder" data-label="Pratinjau kamera">
+        <div class="frame"></div>
+        <div class="plate-label">foto makanan<br>(pratinjau kamera)</div>
+        <div class="label">Taruh piring di dalam kotak</div>
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button class="btn ghost" id="pick" data-label="Tombol pilih dari galeri">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Galeri
+        </button>
+        <button class="btn primary" id="shoot" data-label="Tombol ambil foto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Ambil foto
+        </button>
+      </div>
+      <p class="note" style="margin-top:14px">Tips: foto dari atas, cahaya cukup, satu piring per foto biar hitungannya lebih akurat.</p>
+    </section>
+
+    <!-- Step 2: analyzing -->
+    <section id="step-loading" class="card hidden" data-label="Langkah 2: menganalisis">
+      <div class="loading">
+        <div class="spinner"></div>
+        <div>
+          <div style="font-weight:600">AI lagi ngenalin makananmu…</div>
+          <div class="small muted">Biasanya sekitar 8 detik</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: result -->
+    <section id="step-result" class="hidden" data-label="Langkah 3: hasil">
+      <div class="card" style="margin-bottom:14px" data-label="Total kalori hasil">
+        <div class="row">
+          <div>
+            <div class="small muted">Perkiraan total</div>
+            <div class="total"><span id="total">665</span> kkal</div>
+          </div>
+          <span class="chip warn" data-label="Tingkat keyakinan">Keyakinan: sedang</span>
+        </div>
+        <div class="small muted" style="margin-top:6px">P <b id="tp">18,5</b> g · K <b id="tk">76,5</b> g · L <b id="tl">30,7</b> g</div>
+      </div>
+
+      <div class="card" data-label="Daftar makanan terdeteksi">
+        <h2>Terdeteksi di piring</h2>
+
+        <div class="item" data-kcal="450" data-p="10" data-k="60" data-l="18" data-label="Nasi goreng 450 kkal">
+          <div class="top"><span>Nasi goreng</span><span><span class="k">450</span> kkal</span></div>
+          <p class="desc" data-label="Keterangan Nasi goreng">Nasi yang digoreng dengan minyak, kecap, dan bumbu. Sebagian besar kalorinya dari karbohidrat nasi, ditambah lemak dari minyak goreng.</p>
+          <div class="macro-line"><span class="m p">P <b class="mp">0</b> g</span><span class="m k">K <b class="mk">0</b> g</span><span class="m l">L <b class="ml">0</b> g</span><span class="tag">Karbo tinggi</span><span class="tag">Digoreng</span></div>
+          <div class="row"><span class="meta">±250 g (1 piring)</span>
+            <div class="stepper"><button aria-label="Kurangi porsi">−</button><output>1×</output><button aria-label="Tambah porsi">+</button></div></div>
+        </div>
+        <div class="item" data-kcal="90" data-p="6.5" data-k="0.5" data-l="7" data-label="Telur mata sapi 90 kkal">
+          <div class="top"><span>Telur mata sapi</span><span><span class="k">90</span> kkal</span></div>
+          <p class="desc" data-label="Keterangan Telur mata sapi">Telur ayam goreng dengan kuning utuh. Sumber protein lengkap; lemaknya kebanyakan dari minyak penggorengan.</p>
+          <div class="macro-line"><span class="m p">P <b class="mp">0</b> g</span><span class="m k">K <b class="mk">0</b> g</span><span class="m l">L <b class="ml">0</b> g</span><span class="tag">Sumber protein</span></div>
+          <div class="row"><span class="meta">1 butir</span>
+            <div class="stepper"><button aria-label="Kurangi porsi">−</button><output>1×</output><button aria-label="Tambah porsi">+</button></div></div>
+        </div>
+        <div class="item" data-kcal="90" data-p="1" data-k="10" data-l="5" data-label="Kerupuk 90 kkal">
+          <div class="top"><span>Kerupuk</span><span><span class="k">90</span> kkal</span></div>
+          <p class="desc" data-label="Keterangan Kerupuk">Kerupuk udang/tapioka goreng. Kalorinya cukup besar untuk ukurannya, tapi hampir tanpa protein dan serat.</p>
+          <div class="macro-line"><span class="m p">P <b class="mp">0</b> g</span><span class="m k">K <b class="mk">0</b> g</span><span class="m l">L <b class="ml">0</b> g</span><span class="tag">Digoreng</span><span class="tag">Rendah gizi</span></div>
+          <div class="row"><span class="meta">4–5 keping (±20 g)</span>
+            <div class="stepper"><button aria-label="Kurangi porsi">−</button><output>1×</output><button aria-label="Tambah porsi">+</button></div></div>
+        </div>
+        <div class="item" data-kcal="25" data-p="1" data-k="5" data-l="0.2" data-label="Lalapan 25 kkal">
+          <div class="top"><span>Lalapan</span><span><span class="k">25</span> kkal</span></div>
+          <p class="desc" data-label="Keterangan Lalapan">Timun, wortel, selada, dan bawang merah segar. Kalorinya kecil, menambah serat dan vitamin.</p>
+          <div class="macro-line"><span class="m p">P <b class="mp">0</b> g</span><span class="m k">K <b class="mk">0</b> g</span><span class="m l">L <b class="ml">0</b> g</span><span class="tag">Serat</span><span class="tag">Rendah kalori</span></div>
+          <div class="row"><span class="meta">±50 g</span>
+            <div class="stepper"><button aria-label="Kurangi porsi">−</button><output>1×</output><button aria-label="Tambah porsi">+</button></div></div>
+        </div>
+        <div class="item" data-kcal="10" data-p="0" data-k="1" data-l="0.5" data-label="Sambal 10 kkal">
+          <div class="top"><span>Sambal</span><span><span class="k">10</span> kkal</span></div>
+          <p class="desc" data-label="Keterangan Sambal">Cabai ulek dengan sedikit minyak dan garam. Kalorinya kecil, tapi perhatikan kandungan garamnya.</p>
+          <div class="macro-line"><span class="m p">P <b class="mp">0</b> g</span><span class="m k">K <b class="mk">0</b> g</span><span class="m l">L <b class="ml">0</b> g</span><span class="tag">Garam</span></div>
+          <div class="row"><span class="meta">1 sdt</span>
+            <div class="stepper"><button aria-label="Kurangi porsi">−</button><output>1×</output><button aria-label="Tambah porsi">+</button></div></div>
+        </div>
+      </div>
+
+      <p class="note" style="margin:14px 0">Angka ini perkiraan AI dari foto. Ubah porsinya kalau beda dari yang kamu makan.</p>
+
+      <div class="actions">
+        <button class="btn ghost" id="retake" data-label="Tombol foto ulang">Foto ulang</button>
+        <a class="btn primary" href="index.html" data-label="Tombol simpan ke makan siang">Simpan</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const show = id => ["step-camera", "step-loading", "step-result"].forEach(s =>
+    document.getElementById(s).classList.toggle("hidden", s !== id));
+  const title = document.getElementById("title");
+  function analyze() {
+    show("step-loading"); title.textContent = "Menganalisis";
+    setTimeout(() => { show("step-result"); title.textContent = "Hasil"; }, 1800);
+  }
+  document.getElementById("shoot").addEventListener("click", analyze);
+  document.getElementById("pick").addEventListener("click", analyze);
+  document.getElementById("retake").addEventListener("click", () => { show("step-camera"); title.textContent = "Foto makanan"; });
+
+  const fmt = n => (Math.round(n * 10) / 10).toLocaleString("id-ID");
+  function recompute() {
+    let kc = 0, p = 0, k = 0, l = 0;
+    document.querySelectorAll(".item").forEach(it => {
+      const m = parseFloat(it.dataset.mult || "1");
+      const kcal = +it.dataset.kcal * m;
+      it.querySelector(".k").textContent = Math.round(kcal).toLocaleString("id-ID");
+      it.querySelector("output").textContent = fmt(m) + "×";
+      it.querySelector(".mp").textContent = fmt(+it.dataset.p * m);
+      it.querySelector(".mk").textContent = fmt(+it.dataset.k * m);
+      it.querySelector(".ml").textContent = fmt(+it.dataset.l * m);
+      kc += kcal; p += +it.dataset.p * m; k += +it.dataset.k * m; l += +it.dataset.l * m;
+    });
+    document.getElementById("total").textContent = Math.round(kc).toLocaleString("id-ID");
+    document.getElementById("tp").textContent = fmt(p);
+    document.getElementById("tk").textContent = fmt(k);
+    document.getElementById("tl").textContent = fmt(l);
+  }
+  document.querySelectorAll(".item").forEach(it => {
+    const [minus, plus] = it.querySelectorAll(".stepper button");
+    const step = d => { it.dataset.mult = Math.max(0, Math.min(3, parseFloat(it.dataset.mult || "1") + d)); recompute(); };
+    minus.addEventListener("click", () => step(-0.5));
+    plus.addEventListener("click", () => step(0.5));
+  });
+  recompute();
+</script>
+</body>
+</html>

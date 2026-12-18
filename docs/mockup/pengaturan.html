@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaloriKu · Pengaturan</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  input { width: 100%; min-height: 50px; font: inherit; font-size: 16px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+  input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+  .field { margin-bottom: 14px; }
+  .hint { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .err { color: #b3261e; font-size: 13.5px; margin-top: 4px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg button { min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-weight: 600; font-size: 14.5px; }
+  .seg button.on { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="app" style="padding-bottom:24px">
+
+  <header class="topbar" data-label="Header pengaturan">
+    <a class="iconbtn" href="index.html" aria-label="Kembali">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <h1 style="font-size:18px" data-mid="hm3fgh">Pengaturan</h1>
+    <span style="width:44px"></span>
+  </header>
+
+  <main class="content">
+    <form class="card" id="form" novalidate data-label="Form target harian">
+      <h2 data-mid="anoau2">Target harian</h2>
+      <div class="field">
+        <label for="kcal" data-mid="pysogp">Kalori per hari (kkal)</label>
+        <input id="kcal" inputmode="numeric" value="2000">
+        <div class="hint" data-mid="vupop1">Antara 1.000 dan 5.000 kkal.</div>
+        <div class="err hidden" id="kcal-err" data-mid="dmxup6">Isi angka antara 1.000 dan 5.000.</div>
+      </div>
+      <label data-mid="8cs8sq">Tujuan</label>
+      <div class="seg" style="margin-bottom:6px" data-label="Pilihan tujuan">
+        <button type="button" data-goal="1700" data-mid="a6sxm6">Turun BB</button>
+        <button type="button" class="on" data-goal="2000" data-mid="zk5z64">Jaga BB</button>
+        <button type="button" data-goal="2400" data-mid="jsq62i">Naik BB</button>
+      </div>
+      <div class="hint" data-mid="bwilfs">Memilih tujuan mengisi angka kalori di atas.</div>
+    </form>
+
+    <button class="btn primary" form="form" type="submit" data-label="Tombol simpan pengaturan" data-mid="q36gpo">Simpan</button>
+  </main>
+  <div class="toast hidden" id="toast" data-mid="erf1tn">Pengaturan disimpan</div>
+</div>
+<script>
+  const kcal = document.getElementById("kcal"), err = document.getElementById("kcal-err");
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b));
+    kcal.value = b.dataset.goal; err.classList.add("hidden");
+  }));
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = parseInt(kcal.value.replace(/\D/g, ""), 10);
+    if (!(v >= 1000 && v <= 5000)) { err.classList.remove("hidden"); kcal.focus(); return; }
+    err.classList.add("hidden");
+    const t = document.getElementById("toast"); t.classList.remove("hidden");
+    setTimeout(() => { location.href = "index.html"; }, 900);
+  });
+</script>
+</body>
+</html>

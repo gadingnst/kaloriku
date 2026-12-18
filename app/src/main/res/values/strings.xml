@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="title_today">Hari ini</string>
+  <string name="title_capture">Foto makanan</string>
+  <string name="title_result">Hasil deteksi</string>
+  <string name="title_history">Riwayat</string>
+  <string name="title_detail">Detail makanan</string>
+  <string name="title_settings">Pengaturan</string>
+
+  <string name="action_scan">Scan makanan</string>
+  <string name="action_history">Riwayat</string>
+  <string name="action_settings">Pengaturan</string>
+  <string name="action_share">Bagikan</string>
+  <string name="action_take_photo">Ambil foto</string>
+  <string name="action_pick_photo">Pilih dari galeri</string>
+  <string name="action_analyze">Analisis kalori</string>
+  <string name="action_retry">Coba lagi</string>
+  <string name="action_other_photo">Ganti foto</string>
+  <string name="action_save_log">Simpan ke log</string>
+  <string name="action_save">Simpan</string>
+  <string name="action_delete">Hapus</string>
+  <string name="action_cancel">Batal</string>
+  <string name="action_undo">Urungkan</string>
+  <string name="action_reset_defaults">Kembalikan bawaan</string>
+  <string name="action_remove_item">Hapus item</string>
+
+  <string name="summary_of_target">dari %1$d kkal</string>
+  <string name="summary_remaining">Sisa %1$d kkal</string>
+  <string name="summary_over">Lebih %1$d kkal dari target</string>
+  <string name="macros_line">Protein %1$s · Karbo %2$s · Lemak %3$s</string>
+  <string name="section_food_list">Makanan tercatat</string>
+  <string name="empty_today_title">Belum ada makanan hari ini</string>
+  <string name="empty_today_body">Ketuk Scan makanan untuk memotret makananmu, KaloriKu akan menghitung kalorinya.</string>
+  <string name="empty_day_title">Tidak ada catatan di hari ini</string>
+  <string name="empty_history_title">Riwayat masih kosong</string>
+  <string name="empty_history_body">Hari-hari dengan makanan tercatat akan muncul di sini.</string>
+  <string name="kcal_value">%1$d kkal</string>
+  <string name="entry_deleted">%1$s dihapus</string>
+
+  <string name="capture_hint">Ambil foto makanan dari atas dengan cahaya cukup. Satu piring per foto memberi hasil terbaik.</string>
+  <string name="capture_empty">Belum ada foto</string>
+  <string name="capture_importing">Menyiapkan foto…</string>
+  <string name="capture_no_camera">Tidak ada aplikasi kamera di HP ini</string>
+  <string name="capture_import_failed">Foto tidak bisa dibuka</string>
+
+  <string name="result_loading">Menganalisis foto…</string>
+  <string name="result_loading_hint">Model AI sedang mengenali makanan dan menghitung kalori. Biasanya sekitar 10 detik.</string>
+  <string name="result_error_title">Analisis gagal</string>
+  <string name="result_no_food">Tidak ada makanan yang terdeteksi di foto ini.</string>
+  <string name="result_confidence">Keyakinan: %1$s</string>
+  <string name="result_total">Total %1$d kkal</string>
+  <string name="result_estimate_note">Angka adalah perkiraan AI. Ubah porsi atau kalori bila perlu sebelum menyimpan.</string>
+  <string name="result_saved">%1$d makanan disimpan</string>
+  <string name="result_nothing_to_save">Tidak ada item untuk disimpan</string>
+
+  <string name="field_name">Nama makanan</string>
+  <string name="field_portion">Porsi</string>
+  <string name="field_kcal">Kalori (kkal)</string>
+  <string name="field_protein">Protein (g)</string>
+  <string name="field_carbs">Karbohidrat (g)</string>
+  <string name="field_fat">Lemak (g)</string>
+  <string name="field_target">Target harian (kkal)</string>
+  <string name="field_base_url">Alamat API (OpenAI-compatible)</string>
+  <string name="field_model">Model</string>
+  <string name="error_required">Wajib diisi</string>
+  <string name="error_number">Masukkan angka 0 atau lebih</string>
+
+  <string name="detail_saved">Perubahan disimpan</string>
+  <string name="detail_delete_title">Hapus makanan ini?</string>
+  <string name="detail_delete_body">%1$s akan dihapus dari log.</string>
+  <string name="detail_logged_on">Dicatat %1$s</string>
+
+  <string name="settings_saved">Pengaturan disimpan</string>
+  <string name="settings_key_present">Kunci API: terpasang di build ini</string>
+  <string name="settings_key_missing">Kunci API: belum ada (isi nougate.key di local.properties lalu build ulang)</string>
+  <string name="settings_ai_section">Layanan AI</string>
+  <string name="settings_goal_section">Tujuan</string>
+
+  <string name="share_subject">Log kalori KaloriKu</string>
+  <string name="share_chooser">Bagikan lewat</string>
+  <string name="history_day_line">%1$d kkal · %2$d makanan</string>
+</resources>

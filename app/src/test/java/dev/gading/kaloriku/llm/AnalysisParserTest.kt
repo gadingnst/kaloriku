@@ -35,6 +35,18 @@ class AnalysisParserTest {
   }
 
   @Test
+  fun `accepts trailing commas the model sometimes leaves`() {
+    val analysis = AnalysisParser.parse(
+      """{"items":[{"name":"Bakso","tags":["Berkuah",],"kcal":380,},],"total_kcal":380,"confidence":"high",}"""
+    )
+
+    assertEquals(1, analysis.items.size)
+    assertEquals(listOf("Berkuah"), analysis.items[0].tags)
+    assertEquals(380, analysis.items[0].kcal)
+    assertEquals(Confidence.HIGH, analysis.confidence)
+  }
+
+  @Test
   fun `strips a code fence around the JSON`() {
     val analysis = AnalysisParser.parse("```json\n$full\n```")
 

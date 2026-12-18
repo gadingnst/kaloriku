@@ -66,6 +66,9 @@ android {
       it.systemProperty("robolectric.logging", "stdout")
       // Real bitmap decoding, so the gallery test can import an actual JPEG.
       it.systemProperty("robolectric.graphicsMode", "NATIVE")
+      // The demo-photo tool (tools/DemoPhotoAnalysis) runs only when these are given.
+      project.findProperty("demoPhotos")?.let { value -> it.systemProperty("kaloriku.demoPhotos", value) }
+      project.findProperty("demoOut")?.let { value -> it.systemProperty("kaloriku.demoOut", value) }
     }
   }
 }

@@ -96,6 +96,9 @@ class NougateAnalyzer(
       "\"tags\":[\"1 to 3 short Indonesian tags, e.g. Digoreng, Sumber protein, Serat, Karbo tinggi\"]," +
       "\"portion\":\"(Indonesian, e.g. 1 piring, 2 potong, ±150 g)\",\"kcal\":0,\"protein_g\":0,\"carbs_g\":0,\"fat_g\":0}]," +
       "\"total_kcal\":0,\"confidence\":\"low|medium|high\"}. " +
+      // Without this line the model has added a "Total" or "whole plate" row beside the foods it counted, and a row
+      // for something it could not see; the app sums the items, so such a row counted the plate twice.
+      "List each food you can see once. Never add a row for the whole plate, a total or a combined portion. " +
       "If there is no food in the photo, answer {\"items\":[],\"total_kcal\":0,\"confidence\":\"low\"}."
 
     /** choices[0].message.content of a chat completion; content may be a string or a list of text parts. */

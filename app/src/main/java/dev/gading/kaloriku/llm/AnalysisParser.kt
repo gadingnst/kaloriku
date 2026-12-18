@@ -1,5 +1,6 @@
 package dev.gading.kaloriku.llm
 
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -10,10 +11,12 @@ import kotlin.math.roundToInt
 
 /**
  * Reads the model's answer defensively: it may wrap the JSON in a code fence or add words around it, give numbers
- * as strings ("250 kcal"), or leave fields out.
+ * as strings ("250 kcal"), leave fields out, or leave a trailing comma.
  */
 object AnalysisParser {
-  private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+  // A trailing comma after the last item or field has come back from the real model.
+  @OptIn(ExperimentalSerializationApi::class)
+  private val json = Json { ignoreUnknownKeys = true; isLenient = true; allowTrailingComma = true }
   private const val MAX_TAGS = 4
 
   fun parse(text: String?): Analysis {

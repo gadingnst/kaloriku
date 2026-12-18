@@ -22,6 +22,7 @@ import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.gading.kaloriku.R
 import org.hamcrest.Matchers.allOf
+import org.hamcrest.Matchers.anyOf
 import org.hamcrest.Matchers.containsString
 import org.hamcrest.Matchers.equalTo
 import org.junit.Assert.assertEquals
@@ -65,17 +66,23 @@ class DetailScreenTest {
     }
   }
 
+  /**
+   * The chooser is matched by the text intent it carries, not by its action: MIUI turns ACTION_CHOOSER into its own
+   * miui.intent.action.MIUI_CHOOSER on the way out.
+   */
+  private val shareChooser = hasExtra(equalTo(Intent.EXTRA_INTENT), hasAction(Intent.ACTION_SEND))
+
   @Test
   fun sharingSendsTheMealAsText() {
     launch(logPlate()).use {
-      intending(hasAction(Intent.ACTION_CHOOSER)).respondWith(ActivityResult(Activity.RESULT_OK, null))
+      intending(shareChooser).respondWith(ActivityResult(Activity.RESULT_OK, null))
       eventually { onView(withId(R.id.mealTitle)).check(matches(withText("Nasi goreng + telur mata sapi"))) }
 
       onView(withId(R.id.action)).perform(click())
 
       intended(
         allOf(
-          hasAction(Intent.ACTION_CHOOSER),
+          anyOf(hasAction(Intent.ACTION_CHOOSER), hasAction("miui.intent.action.MIUI_CHOOSER")),
           hasExtra(
             equalTo(Intent.EXTRA_INTENT),
             allOf(

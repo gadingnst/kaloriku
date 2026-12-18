@@ -43,8 +43,7 @@
             android:id="@+id/greeting"
             style="@style/Text.Screen"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/greeting" />
+            android:layout_height="wrap_content" />
         </LinearLayout>
 
         <ImageButton

@@ -10,11 +10,33 @@ class Settings(context: Context) {
     get() = prefs.getInt(KEY_TARGET, DailyTarget.DEFAULT)
     set(value) = prefs.edit().putInt(KEY_TARGET, value).apply()
 
+  /** What the Today screen calls the person; empty when they gave no name. */
+  var nickname: String
+    get() = prefs.getString(KEY_NICKNAME, null).orEmpty()
+    set(value) = prefs.edit().putString(KEY_NICKNAME, Nickname.clean(value)).apply()
+
   fun clear() = prefs.edit().clear().apply()
 
   private companion object {
     const val KEY_TARGET = "daily_target_kcal"
+    const val KEY_NICKNAME = "nickname"
   }
+}
+
+/** The name on the Settings form and the Today screen's greeting made from it. */
+object Nickname {
+  const val MAX_LENGTH = 20
+
+  /** Trimmed, inner runs of spaces made one, cut to [MAX_LENGTH] characters without splitting an emoji. */
+  fun clean(input: String): String {
+    val text = input.trim().replace(Regex("\\s+"), " ")
+    if (text.length <= MAX_LENGTH) return text
+    val end = if (Character.isHighSurrogate(text[MAX_LENGTH - 1])) MAX_LENGTH - 1 else MAX_LENGTH
+    return text.substring(0, end).trimEnd()
+  }
+
+  /** "Halo, Rina 👋", or "Halo 👋" when there is no name. */
+  fun greeting(name: String): String = clean(name).let { if (it.isEmpty()) "Halo 👋" else "Halo, $it 👋" }
 }
 
 /** The daily kcal target: its limits and how the form's text becomes a number. */

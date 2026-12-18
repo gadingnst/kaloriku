@@ -12,7 +12,7 @@ import dev.gading.kaloriku.data.Goal
 import dev.gading.kaloriku.databinding.ActivitySettingsBinding
 import timber.log.Timber
 
-/** Settings: the daily kcal target, typed or filled by choosing a goal. */
+/** Settings: the name for the greeting, and the daily kcal target, typed or filled by choosing a goal. */
 class SettingsActivity : BaseActivity() {
   private lateinit var binding: ActivitySettingsBinding
 
@@ -36,7 +36,11 @@ class SettingsActivity : BaseActivity() {
       val selected = Goal.forTarget(DailyTarget.parse(text?.toString().orEmpty()))
       goals.forEach { (goal, button) -> button.isSelected = goal == selected }
     }
-    if (savedInstanceState == null) binding.kcal.setText(ServiceLocator.settings(this).dailyTargetKcal.toString())
+    if (savedInstanceState == null) {
+      val settings = ServiceLocator.settings(this)
+      binding.name.setText(settings.nickname)
+      binding.kcal.setText(settings.dailyTargetKcal.toString())
+    }
 
     binding.save.setOnClickListener { save() }
     binding.kcal.setOnEditorActionListener { _, action, _ -> (action == EditorInfo.IME_ACTION_DONE).also { if (it) save() } }
@@ -50,8 +54,10 @@ class SettingsActivity : BaseActivity() {
       binding.kcal.requestFocus()
       return
     }
-    ServiceLocator.settings(this).dailyTargetKcal = target
-    Timber.i("Daily target set to %d kcal", target)
+    val settings = ServiceLocator.settings(this)
+    settings.nickname = binding.name.text.toString()
+    settings.dailyTargetKcal = target
+    Timber.i("Settings saved: target %d kcal, nickname %s", target, if (settings.nickname.isEmpty()) "empty" else "set")
     Toast.makeText(this, R.string.settings_saved, Toast.LENGTH_SHORT).show()
     finish()
   }

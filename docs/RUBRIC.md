@@ -25,10 +25,10 @@ so.
 | **Activity Result API / permissions** | `CaptureActivity`: `registerForActivityResult(GetContent)`, `registerForActivityResult(RequestPermission)` | The camera permission is asked for only when the person taps "Aktifkan kamera"; after repeated denials the button opens the app's settings page instead. |
 | **Using support libraries** | `app/build.gradle.kts` | AndroidX AppCompat, Activity, Lifecycle (`ViewModel`, `SavedStateHandle`, `repeatOnLifecycle`), RecyclerView, ConstraintLayout, Core (`NestedScrollView`, `WindowInsetsCompat`), ExifInterface; Material Components 3 (`MaterialButton`, `FloatingActionButton`, `CircularProgressIndicator`, `LinearProgressIndicator`, `ChipGroup`, `ShapeableImageView`, `Snackbar`, `MaterialAlertDialogBuilder`); Room (`data/AppDatabase`, `MealDao`, `TypeConverter` for tags); CameraX (`camera-core`, `camera2`, `lifecycle`, `view`/`PreviewView`); Coil (thumbnails and photos); OkHttp + logging interceptor; kotlinx.serialization; Kotlin coroutines/Flow; Timber; View Binding. |
 | **Debugging** | `KaloriApp`, `ServiceLocator.createAnalyzer`, `Timber` calls in every screen and in `NougateAnalyzer`; `buildTypes.debug` in `app/build.gradle.kts`; `src/debug/…/demo/DemoLog`, `DemoSeedActivity` | Debug build only: Timber `DebugTree` (tag = class name), OkHttp request/response lines with the `Authorization` header redacted, StrictMode thread and VM policies (log penalty). The debug build installs beside a release build (`applicationIdSuffix .debug`, label "KaloriKu Debug") and carries a demo week of real photos and real model answers (see "Demo week" below), offered as "Isi minggu contoh (debug)" on an empty History. Read it with `adb logcat --pid=$(adb shell pidof dev.gading.kaloriku.debug)`; an excerpt is below. |
-| **User interaction** | `ResultActivity` (−/+ steppers), `SettingsActivity` (typed target, goal buttons, keyboard "done"), `DayAdapter` (tap a day to open/close it), `DetailActivity` (share, delete with confirmation), `BottomNav` (tabs + raised camera button), `CaptureActivity` (camera / gallery) | Each stepper changes one food by 0.5 portion (0 to 3) and recomputes that food's kcal and macros and the plate's totals at once; a food set to 0× is left out when saving. |
+| **User interaction** | `ResultActivity` (−/+ steppers), `SettingsActivity` (nickname field, typed target, goal buttons, keyboard "done"), `DayAdapter` (tap a day to open/close it), `DetailActivity` (share, delete with confirmation), `BottomNav` (tabs + raised camera button), `CaptureActivity` (camera / gallery) | Each stepper changes one food by 0.5 portion (0 to 3) and recomputes that food's kcal and macros and the plate's totals at once; a food set to 0× is left out when saving. |
 | **Delightful user experience** | `ResultActivity.render` (loading, failed, no food, result), `MainActivity` / `HistoryActivity` empty states, `CaptureActivity.showCameraOff`, `util/Format`, `res/values/strings.xml`, `res/layout/*` | Loading state shows the photo and "AI lagi ngenalin makananmu…"; a failure gives a readable reason (no network, key refused, server status, cut-off answer) with "Coba lagi" and "Foto ulang"; a photo without food says so; empty Today and History explain what to do; the ring turns orange past the target and the text says by how much; numbers in Indonesian form (1.245 kkal, 18,5 g); confidence chip and an "AI estimate" note; screen-reader descriptions for the ring, each chart bar and each stepper. Layout, colours and copy follow `docs/mockup`. |
-| **Testing (unit tests)** | `app/src/test/…`: `AnalysisParserTest` (15), `NougateAnalyzerTest` (8), `PortionsTest` (8), `DaysTest` (8), `SettingsRulesTest` (7), `DaySummaryTest` (6) | 52 JVM tests: parsing the model's JSON (code fences, numbers as text, missing fields, bad JSON), the HTTP request and every error reply against a local `MockWebServer`, the portion math on the mockup's own plate (665 kkal, P 18,5 · K 76,5 · L 30,7 g), day totals and macro targets, the 7-day chart, Indonesian dates and numbers, the 1.000–5.000 target rule and photo downscaling. |
-| **Testing the user interface (Espresso)** | `app/src/sharedTest/…/ui/`: `ScanFlowTest` (9), `TodayScreenTest` (6), `HistoryScreenTest` (5), `SettingsScreenTest` (4), `DetailScreenTest` (4); support in `TestSupport.kt` | 28 Espresso tests (with Espresso-Intents) that run unchanged on the JVM (Robolectric) and on a phone. `AppRule` swaps in an in-memory Room database, a fixed clock (Friday 18 December 2026, 12.40 WIB) and `FakeAnalyzer`, so no test touches the network or the app's real data. They cover the gallery's implicit intent, loading, retry after a failure, no food, the steppers, saving, the bottom bar, the 7-day chart, settings validation, sharing and deleting. |
+| **Testing (unit tests)** | `app/src/test/…`: `AnalysisParserTest` (16), `NougateAnalyzerTest` (8), `PortionsTest` (8), `DaysTest` (8), `SettingsRulesTest` (10), `DaySummaryTest` (6) | 56 JVM tests: parsing the model's JSON (code fences, trailing commas, numbers as text, missing fields, bad JSON), the HTTP request and every error reply against a local `MockWebServer`, the portion math on the mockup's own plate (665 kkal, P 18,5 · K 76,5 · L 30,7 g), day totals and macro targets, the 7-day chart, Indonesian dates and numbers, the 1.000–5.000 target rule, the greeting's nickname (trimmed, at most 20 characters) and photo downscaling. |
+| **Testing the user interface (Espresso)** | `app/src/sharedTest/…/ui/`: `ScanFlowTest` (9), `TodayScreenTest` (7), `HistoryScreenTest` (5), `SettingsScreenTest` (6), `DetailScreenTest` (4); support in `TestSupport.kt` | 31 Espresso tests (with Espresso-Intents) that run unchanged on the JVM (Robolectric) and on a phone. `AppRule` swaps in an in-memory Room database, a fixed clock (Friday 18 December 2026, 12.40 WIB) and `FakeAnalyzer`, so no test touches the network or the app's real data. They cover the gallery's implicit intent, loading, retry after a failure, no food, the steppers, saving, the bottom bar, the 7-day chart, settings validation, the nickname reaching the Today greeting, the debug demo week, sharing and deleting. |
 
 ## Tests and results
 
@@ -80,7 +80,7 @@ ResultActivity ── ResultViewModel ── FoodAnalyzer
       │ Portions: 0.5 steps, totals
       v
 MealLog ── Room (meals, meal_items) ──Flow──> MainActivity (today vs target), HistoryActivity (7 days), DetailActivity
-Settings (SharedPreferences): daily target 1.000–5.000, goals Turun 1700 / Jaga 2000 / Naik 2400
+Settings (SharedPreferences): nickname for the greeting, daily target 1.000–5.000, goals Turun 1700 / Jaga 2000 / Naik 2400
 ```
 
 ## Screenshots
@@ -89,18 +89,18 @@ From the debug build on the Redmi Note 10S, `docs/screenshots/`:
 
 | File | Screen |
 |---|---|
-| `01-hari-ini.png` | Today with the demo week loaded: two meals, 1.093 of 2.000 kkal |
+| `01-hari-ini.png` | Today with the demo week loaded and the nickname "Rina": two meals, 1.093 of 2.000 kkal |
 | `02-foto-makanan.png` | Capture screen before the camera permission |
 | `03-menganalisis.png` | Loading state while the model works |
 | `04-hasil-deteksi.png` | Result: foods with description, P/K/L chips, tags, portion and steppers |
 | `05-hasil-porsi-dan-simpan.png` | Bottom of the result: AI-estimate note, "Foto ulang" and "Simpan" |
 | `06-detail-makan.png` | A saved meal of the demo week (ayam geprek), with its photo and share in the top bar |
 | `07-riwayat.png` | History of the demo week: two days over the target in orange, day cards with photos |
-| `08-pengaturan.png` | Settings with "Turun BB" chosen |
+| `08-pengaturan.png` | Settings: nickname "Rina", target 2.000 with "Jaga BB" |
 | `09-pengaturan-validasi.png` | Settings refusing 999 kcal |
 | `10-tidak-ada-makanan.png` | A photo from the in-app camera with no food in it |
 
-Screenshots 01, 06 and 07 show the demo week (2026-12-18). The plate in screenshots 03 to 05 is "Nasi Goreng Komplit.jpg" from Wikimedia Commons (CC0, public domain), chosen
+Screenshots 01, 06 and 07 show the demo week (2026-12-18); 01 and 08 were retaken after the nickname was added. The plate in screenshots 03 to 05 is "Nasi Goreng Komplit.jpg" from Wikimedia Commons (CC0, public domain), chosen
 through the phone's document picker.
 
 ## Demo week

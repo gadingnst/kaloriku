@@ -7,6 +7,28 @@ import org.junit.Test
 
 class SettingsRulesTest {
   @Test
+  fun `the greeting carries the name, or none when it is empty`() {
+    assertEquals("Halo, Rina 👋", Nickname.greeting("Rina"))
+    assertEquals("Halo 👋", Nickname.greeting(""))
+    assertEquals("Halo 👋", Nickname.greeting("   "))
+  }
+
+  @Test
+  fun `a name is trimmed and its inner spaces made one`() {
+    assertEquals("Rina", Nickname.clean("  Rina \n"))
+    assertEquals("Rina Ayu", Nickname.clean("Rina   Ayu"))
+    assertEquals("Halo, Rina Ayu 👋", Nickname.greeting(" Rina  Ayu "))
+  }
+
+  @Test
+  fun `a name longer than 20 characters is cut without splitting an emoji`() {
+    assertEquals("Abcdefghijklmnopqrst", Nickname.clean("Abcdefghijklmnopqrstuvwxyz"))
+    assertEquals(20, Nickname.clean("x".repeat(40)).length)
+    // The emoji's two UTF-16 halves would sit at 20 and 21: it is left out whole.
+    assertEquals("a".repeat(19), Nickname.clean("a".repeat(19) + "😀b"))
+  }
+
+  @Test
   fun `a target between 1000 and 5000 is accepted`() {
     assertEquals(2000, DailyTarget.parse("2000"))
     assertEquals(1000, DailyTarget.parse("1000"))

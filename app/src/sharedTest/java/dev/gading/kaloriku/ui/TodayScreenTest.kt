@@ -5,6 +5,7 @@ import android.app.Instrumentation.ActivityResult
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.intent.Intents.intended
@@ -24,6 +25,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.gading.kaloriku.R
 import dev.gading.kaloriku.data.Settings
 import org.hamcrest.Matchers.allOf
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -115,6 +117,21 @@ class TodayScreenTest {
 
       onView(withId(R.id.settings)).perform(click())
       intended(hasComponent(SettingsActivity::class.java.name))
+    }
+  }
+
+  @Test
+  fun theGreetingUsesTheNameFromSettings() {
+    launch().use {
+      eventually { onView(withId(R.id.greeting)).check(matches(withText("Halo 👋"))) }
+    }
+    ActivityScenario.launch(SettingsActivity::class.java).use { scenario ->
+      onView(withId(R.id.name)).perform(replaceText("Rina"))
+      onView(withId(R.id.save)).perform(click())
+      eventually { assertTrue("the settings screen closes", scenario.isClosed()) }
+    }
+    launch().use {
+      eventually { onView(withId(R.id.greeting)).check(matches(withText("Halo, Rina 👋"))) }
     }
   }
 

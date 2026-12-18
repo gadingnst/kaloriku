@@ -22,7 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Settings: the daily target, typed or chosen by goal, refused outside 1.000–5.000. */
+/** Settings: the name for the greeting, and the daily target, typed or chosen by goal, refused outside 1.000–5.000. */
 @RunWith(AndroidJUnit4::class)
 class SettingsScreenTest {
   @get:Rule
@@ -66,6 +66,32 @@ class SettingsScreenTest {
 
       eventually { assertTrue("the screen closes", scenario.isClosed()) }
       assertEquals(2150, settings.dailyTargetKcal)
+    }
+  }
+
+  @Test
+  fun aSavedNameIsTrimmedAndShownBackNextTime() {
+    ActivityScenario.launch(SettingsActivity::class.java).use { scenario ->
+      onView(withId(R.id.name)).check(matches(withText("")))
+      onView(withId(R.id.name)).perform(replaceText("  Rina  "))
+      onView(withId(R.id.save)).perform(click())
+
+      eventually { assertTrue("the screen closes", scenario.isClosed()) }
+      assertEquals("Rina", settings.nickname)
+    }
+    ActivityScenario.launch(SettingsActivity::class.java).use {
+      onView(withId(R.id.name)).check(matches(withText("Rina")))
+    }
+  }
+
+  @Test
+  fun aRefusedTargetDoesNotSaveTheName() {
+    ActivityScenario.launch(SettingsActivity::class.java).use {
+      onView(withId(R.id.name)).perform(replaceText("Rina"))
+      onView(withId(R.id.kcal)).perform(replaceText("999"))
+      onView(withId(R.id.save)).perform(click())
+
+      assertEquals("", settings.nickname)
     }
   }
 

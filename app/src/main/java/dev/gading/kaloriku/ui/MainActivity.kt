@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView
 import dev.gading.kaloriku.R
 import dev.gading.kaloriku.ServiceLocator
 import dev.gading.kaloriku.data.Meal
+import dev.gading.kaloriku.data.Nickname
 import dev.gading.kaloriku.databinding.ActivityMainBinding
 import dev.gading.kaloriku.databinding.ItemMealBinding
 import dev.gading.kaloriku.databinding.ViewMacroBarBinding
@@ -47,13 +48,15 @@ class MainActivity : BaseActivity() {
     binding.scan.setOnClickListener { startActivity(Intent(this, CaptureActivity::class.java)) }
     BottomNav.bind(binding.nav, this, BottomNav.Tab.TODAY)
 
-    // Started again on every return to this screen: the target may have changed in Settings, or the day rolled over.
+    // Started again on every return to this screen: the name or target may have changed in Settings, or the day rolled over.
     lifecycleScope.launch {
       repeatOnLifecycle(Lifecycle.State.STARTED) {
         val log = ServiceLocator.mealLog(this@MainActivity)
         val today = log.today()
-        val target = ServiceLocator.settings(this@MainActivity).dailyTargetKcal
+        val settings = ServiceLocator.settings(this@MainActivity)
+        val target = settings.dailyTargetKcal
         binding.date.text = Days.pretty(today)
+        binding.greeting.text = Nickname.greeting(settings.nickname)
         log.observeDay(today).collect { meals -> render(meals, target) }
       }
     }

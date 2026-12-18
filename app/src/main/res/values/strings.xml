@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <!-- Today -->
-  <string name="greeting">Halo, Gading 👋</string>
   <string name="action_settings">Pengaturan</string>
   <string name="of_target">dari %1$s\nkkal</string>
   <string name="macro_protein">Protein</string>
@@ -105,6 +104,9 @@
 
   <!-- Settings -->
   <string name="title_settings">Pengaturan</string>
+  <string name="settings_name_label">Nama panggilan</string>
+  <string name="settings_name_hint">Nama kamu</string>
+  <string name="settings_name_note">Dipakai untuk sapaan di Hari ini. Boleh dikosongkan.</string>
   <string name="settings_target_title">Target harian</string>
   <string name="settings_kcal_label">Kalori per hari (kkal)</string>
   <string name="settings_kcal_hint">Antara 1.000 dan 5.000 kkal.</string>

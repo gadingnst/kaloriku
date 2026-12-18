@@ -45,6 +45,10 @@ abstract class MealDao {
     return id
   }
 
+  /** Empties the log; the items go with their meals (foreign key cascade). */
+  @Query("DELETE FROM meals")
+  abstract suspend fun deleteAll()
+
   /** Its items go with it (foreign key cascade). */
   @Query("DELETE FROM meals WHERE id = :id")
   abstract suspend fun delete(id: Long)

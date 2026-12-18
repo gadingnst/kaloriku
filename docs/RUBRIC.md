@@ -24,7 +24,7 @@ so.
 | **Implicit intents** | `CaptureActivity.pickPhoto` (`ACTION_GET_CONTENT`, `image/*`); `DetailActivity.share` (`ACTION_SEND`, `text/plain`, through `Intent.createChooser`); `CaptureActivity.askForCamera` (`Settings.ACTION_APPLICATION_DETAILS_SETTINGS`) | The gallery and the share target are other apps chosen by the system. The manifest's `<queries>` makes the gallery visible to the app on Android 11+. |
 | **Activity Result API / permissions** | `CaptureActivity`: `registerForActivityResult(GetContent)`, `registerForActivityResult(RequestPermission)` | The camera permission is asked for only when the person taps "Aktifkan kamera"; after repeated denials the button opens the app's settings page instead. |
 | **Using support libraries** | `app/build.gradle.kts` | AndroidX AppCompat, Activity, Lifecycle (`ViewModel`, `SavedStateHandle`, `repeatOnLifecycle`), RecyclerView, ConstraintLayout, Core (`NestedScrollView`, `WindowInsetsCompat`), ExifInterface; Material Components 3 (`MaterialButton`, `FloatingActionButton`, `CircularProgressIndicator`, `LinearProgressIndicator`, `ChipGroup`, `ShapeableImageView`, `Snackbar`, `MaterialAlertDialogBuilder`); Room (`data/AppDatabase`, `MealDao`, `TypeConverter` for tags); CameraX (`camera-core`, `camera2`, `lifecycle`, `view`/`PreviewView`); Coil (thumbnails and photos); OkHttp + logging interceptor; kotlinx.serialization; Kotlin coroutines/Flow; Timber; View Binding. |
-| **Debugging** | `KaloriApp`, `ServiceLocator.createAnalyzer`, `Timber` calls in every screen and in `NougateAnalyzer`; `buildTypes.debug` in `app/build.gradle.kts`; `data/SampleData` | Debug build only: Timber `DebugTree` (tag = class name), OkHttp request/response lines with the `Authorization` header redacted, StrictMode thread and VM policies (log penalty). The debug build installs beside a release build (`applicationIdSuffix .debug`, label "KaloriKu Debug") and offers "Isi data contoh (debug)" on an empty History. Read it with `adb logcat --pid=$(adb shell pidof dev.gading.kaloriku.debug)`; an excerpt is below. |
+| **Debugging** | `KaloriApp`, `ServiceLocator.createAnalyzer`, `Timber` calls in every screen and in `NougateAnalyzer`; `buildTypes.debug` in `app/build.gradle.kts`; `src/debug/…/demo/DemoLog`, `DemoSeedActivity` | Debug build only: Timber `DebugTree` (tag = class name), OkHttp request/response lines with the `Authorization` header redacted, StrictMode thread and VM policies (log penalty). The debug build installs beside a release build (`applicationIdSuffix .debug`, label "KaloriKu Debug") and carries a demo week of real photos and real model answers (see "Demo week" below), offered as "Isi minggu contoh (debug)" on an empty History. Read it with `adb logcat --pid=$(adb shell pidof dev.gading.kaloriku.debug)`; an excerpt is below. |
 | **User interaction** | `ResultActivity` (−/+ steppers), `SettingsActivity` (typed target, goal buttons, keyboard "done"), `DayAdapter` (tap a day to open/close it), `DetailActivity` (share, delete with confirmation), `BottomNav` (tabs + raised camera button), `CaptureActivity` (camera / gallery) | Each stepper changes one food by 0.5 portion (0 to 3) and recomputes that food's kcal and macros and the plate's totals at once; a food set to 0× is left out when saving. |
 | **Delightful user experience** | `ResultActivity.render` (loading, failed, no food, result), `MainActivity` / `HistoryActivity` empty states, `CaptureActivity.showCameraOff`, `util/Format`, `res/values/strings.xml`, `res/layout/*` | Loading state shows the photo and "AI lagi ngenalin makananmu…"; a failure gives a readable reason (no network, key refused, server status, cut-off answer) with "Coba lagi" and "Foto ulang"; a photo without food says so; empty Today and History explain what to do; the ring turns orange past the target and the text says by how much; numbers in Indonesian form (1.245 kkal, 18,5 g); confidence chip and an "AI estimate" note; screen-reader descriptions for the ring, each chart bar and each stepper. Layout, colours and copy follow `docs/mockup`. |
 | **Testing (unit tests)** | `app/src/test/…`: `AnalysisParserTest` (15), `NougateAnalyzerTest` (8), `PortionsTest` (8), `DaysTest` (8), `SettingsRulesTest` (7), `DaySummaryTest` (6) | 52 JVM tests: parsing the model's JSON (code fences, numbers as text, missing fields, bad JSON), the HTTP request and every error reply against a local `MockWebServer`, the portion math on the mockup's own plate (665 kkal, P 18,5 · K 76,5 · L 30,7 g), day totals and macro targets, the 7-day chart, Indonesian dates and numbers, the 1.000–5.000 target rule and photo downscaling. |
@@ -89,19 +89,44 @@ From the debug build on the Redmi Note 10S, `docs/screenshots/`:
 
 | File | Screen |
 |---|---|
-| `01-hari-ini.png` | Today after saving one scanned plate |
+| `01-hari-ini.png` | Today with the demo week loaded: two meals, 1.093 of 2.000 kkal |
 | `02-foto-makanan.png` | Capture screen before the camera permission |
 | `03-menganalisis.png` | Loading state while the model works |
 | `04-hasil-deteksi.png` | Result: foods with description, P/K/L chips, tags, portion and steppers |
 | `05-hasil-porsi-dan-simpan.png` | Bottom of the result: AI-estimate note, "Foto ulang" and "Simpan" |
-| `06-detail-makan.png` | A saved meal, with share in the top bar |
-| `07-riwayat.png` | History: 7-day chart and day cards (sample days from the debug button) |
+| `06-detail-makan.png` | A saved meal of the demo week (ayam geprek), with its photo and share in the top bar |
+| `07-riwayat.png` | History of the demo week: two days over the target in orange, day cards with photos |
 | `08-pengaturan.png` | Settings with "Turun BB" chosen |
 | `09-pengaturan-validasi.png` | Settings refusing 999 kcal |
 | `10-tidak-ada-makanan.png` | A photo from the in-app camera with no food in it |
 
-The plate in screenshots 03 to 06 is "Nasi Goreng Komplit.jpg" from Wikimedia Commons (CC0, public domain), chosen
+Screenshots 01, 06 and 07 show the demo week (2026-12-18). The plate in screenshots 03 to 05 is "Nasi Goreng Komplit.jpg" from Wikimedia Commons (CC0, public domain), chosen
 through the phone's document picker.
+
+## Demo week
+
+The debug build carries a week of meals so the log looks lived-in for a demo: 23 photos of Indonesian food from
+Wikimedia Commons (free licences, credits in `docs/CREDITS.md`), each sent through the app's own `NougateAnalyzer`
+(same prompt, same parser) to Nougate with `claudecode:claude-haiku-5-5`. The names, descriptions, tags, portions,
+kcal and macros are that model output, kept in `app/src/debug/assets/demo/meals.json`; the only change is that rows the
+model gave no numbers for are left out, as a person stepping them to zero portion would. Meals are placed on the last
+seven days ending today (2-4 a day, plausible times); a meal of today planned later than now is moved to just before
+now.
+
+Load it on a phone (this empties the log first):
+
+```
+adb shell am start -n dev.gading.kaloriku.debug/dev.gading.kaloriku.demo.DemoSeedActivity
+```
+
+The release build has no demo photos, no `meals.json` and no `DemoSeedActivity` (`src/release/…/DemoLog` does
+nothing). To make the data again: `./gradlew :app:testDebugUnitTest --tests '*DemoPhotoAnalysis*'
+-PdemoPhotos=<folder of JPEGs> -PdemoOut=<file.json>` (needs the LAN and the key).
+
+Running real photos this way found two faults the fake analyzer could not: an answer with a trailing comma was refused,
+and the model added "Total" or "whole plate" rows that made a plate count twice. Both are fixed (parser and prompt). In
+about 45 real calls the answer failed to parse twice more and came back clean on a retry; the app shows "Coba lagi"
+for that.
 
 ## Limits
 

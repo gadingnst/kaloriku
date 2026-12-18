@@ -89,17 +89,21 @@ class HistoryScreenTest {
   }
 
   @Test
-  fun theDebugBuildCanFillSampleDays() {
+  fun theDebugBuildCanFillTheDemoWeek() {
     ActivityScenario.launch(HistoryActivity::class.java).use {
       eventually { onView(withId(R.id.seedSamples)).check(matches(isDisplayed())) }
 
       onView(withId(R.id.seedSamples)).perform(click())
 
-      eventually { onView(inDayCard("Kamis, 17 Desember", R.id.total)).check(matches(withText("1.980 kkal"))) }
+      eventually { onView(inDayCard("Kamis, 17 Desember", R.id.total)).check(matches(withText("1.704 kkal"))) }
       onView(withId(R.id.empty)).check(matches(withEffectiveVisibility(Visibility.GONE)))
-      val days = app.meals().map { it.day }.toSet()
-      assertEquals(6, days.size)
-      assertTrue(TestTime.today.toString() !in days)
+      val meals = app.meals()
+      assertEquals(23, meals.size)
+      assertEquals(7, meals.map { it.day }.toSet().size)
+      // Every meal keeps its photo, copied into the app's own storage.
+      assertTrue(meals.all { meal -> meal.photoPath?.let { java.io.File(it).isFile } == true })
+      // Today's meals are never later than now.
+      assertTrue(meals.filter { it.day == TestTime.today.toString() }.all { it.createdAt <= TestTime.clock.millis() })
     }
   }
 

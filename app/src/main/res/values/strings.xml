@@ -83,7 +83,7 @@
   <string name="day_on_target">%1$d kali makan · pas di target</string>
   <string name="empty_history_title">Belum ada riwayat</string>
   <string name="empty_history_body">Makanan dari hari-hari sebelumnya bakal muncul di sini.</string>
-  <string name="action_seed_samples">Isi data contoh (debug)</string>
+  <string name="action_seed_samples">Isi minggu contoh (debug)</string>
 
   <!-- Detail -->
   <string name="title_detail">Detail makan</string>

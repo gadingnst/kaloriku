@@ -1,0 +1,1615 @@
+{
+ "model": "claudecode:claude-haiku-5-5",
+ "meals": [
+  {
+   "daysAgo": 6,
+   "time": "07:40",
+   "photo": "kopi-dan-bala-bala.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Telur dadar goreng sayuran",
+     "description": "Telur dadar tipis yang digoreng renyah dengan potongan sayuran seperti wortel dan daun bawang. Kalorinya terutama berasal dari telur dan minyak goreng.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein",
+      "Lemak tinggi"
+     ],
+     "portion": "1 piring, ±150 g",
+     "kcal": 260,
+     "protein_g": 12.0,
+     "carbs_g": 12.0,
+     "fat_g": 18.0
+    },
+    {
+     "name": "Kopi susu",
+     "description": "Kopi panas dengan susu dan kemungkinan gula. Kalorinya berasal dari gula dan susu, sedangkan kopinya hampir tidak menambah kalori.",
+     "tags": [
+      "Minuman manis",
+      "Karbo sedang"
+     ],
+     "portion": "1 cangkir, ±200 ml",
+     "kcal": 90,
+     "protein_g": 2.0,
+     "carbs_g": 13.0,
+     "fat_g": 3.0
+    },
+    {
+     "name": "Donat gula",
+     "description": "Donat berbentuk cincin yang ditaburi gula halus. Kalorinya terutama dari tepung, gula, dan minyak.",
+     "tags": [
+      "Karbo tinggi",
+      "Gula tinggi"
+     ],
+     "portion": "1 buah, ±50 g",
+     "kcal": 200,
+     "protein_g": 3.0,
+     "carbs_g": 25.0,
+     "fat_g": 10.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 6,
+   "time": "12:35",
+   "photo": "nasi-padang.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Nasi putih",
+     "description": "Nasi putih yang dikukus, dengan dua irisan cabai merah sebagai hiasan. Kalorinya utama berasal dari karbohidrat kompleks pada beras.",
+     "tags": [
+      "Karbo tinggi",
+      "Digoreng tidak"
+     ],
+     "portion": "1 piring, ±150 g",
+     "kcal": 195,
+     "protein_g": 4.0,
+     "carbs_g": 43.0,
+     "fat_g": 0.5
+    },
+    {
+     "name": "Sayur daun tumis",
+     "description": "Daun hijau tumis, kemungkinan daun singkong atau sejenisnya. Rendah kalori dan kaya serat serta vitamin.",
+     "tags": [
+      "Serat",
+      "Sayur"
+     ],
+     "portion": "1 porsi, ±80 g",
+     "kcal": 60,
+     "protein_g": 3.0,
+     "carbs_g": 7.0,
+     "fat_g": 2.5
+    },
+    {
+     "name": "Rendang daging sapi",
+     "description": "Potongan daging sapi dimasak lama dengan santan dan bumbu rempah. Kalorinya berasal dari protein daging dan lemak dari santan.",
+     "tags": [
+      "Sumber protein",
+      "Santan"
+     ],
+     "portion": "2 potong, ±80 g",
+     "kcal": 240,
+     "protein_g": 20.0,
+     "carbs_g": 5.0,
+     "fat_g": 16.0
+    },
+    {
+     "name": "Dendeng sapi suwir",
+     "description": "Daging sapi tipis atau suwir yang digoreng dan dibumbui sambal, sehingga kering dan gurih. Kalorinya dari protein dan lemak hasil penggorengan.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein"
+     ],
+     "portion": "1 porsi, ±50 g",
+     "kcal": 180,
+     "protein_g": 15.0,
+     "carbs_g": 8.0,
+     "fat_g": 10.0
+    },
+    {
+     "name": "Gulai atau sambal hijau",
+     "description": "Kuah berwarna hijau dengan bumbu cabai dan daun-daunan, bersantan ringan. Kalorinya sedang dari santan dan minyak tumisan.",
+     "tags": [
+      "Santan",
+      "Pedas"
+     ],
+     "portion": "1 porsi, ±50 g",
+     "kcal": 80,
+     "protein_g": 2.0,
+     "carbs_g": 5.0,
+     "fat_g": 5.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 6,
+   "time": "15:20",
+   "photo": "es-campur.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Es serut sirup",
+     "description": "Es serut (serutan es) berwarna merah muda dengan sirup manis. Kalorinya berasal dari gula sirup.",
+     "tags": [
+      "Manis",
+      "Karbo tinggi"
+     ],
+     "portion": "±60 g",
+     "kcal": 60,
+     "protein_g": 0.0,
+     "carbs_g": 15.0,
+     "fat_g": 0.0
+    },
+    {
+     "name": "Ketan hitam",
+     "description": "Beras ketan hitam yang dimasak dengan gula dan santan tipis. Kalorinya dari karbohidrat ketan dan sedikit lemak santan.",
+     "tags": [
+      "Karbo tinggi",
+      "Manis"
+     ],
+     "portion": "±50 g",
+     "kcal": 90,
+     "protein_g": 2.0,
+     "carbs_g": 19.0,
+     "fat_g": 0.5
+    },
+    {
+     "name": "Ketan hijau pandan",
+     "description": "Ketan berwarna hijau beraroma pandan, dimasak dengan gula dan santan. Kalorinya dominan dari karbohidrat ketan.",
+     "tags": [
+      "Karbo tinggi",
+      "Manis"
+     ],
+     "portion": "±40 g",
+     "kcal": 80,
+     "protein_g": 1.5,
+     "carbs_g": 17.0,
+     "fat_g": 0.5
+    },
+    {
+     "name": "Leci",
+     "description": "Buah leci kalengan atau manisan yang juga disajikan dalam sirup. Kalorinya dari gula alami dan gula sirup.",
+     "tags": [
+      "Buah",
+      "Manis"
+     ],
+     "portion": "2 buah",
+     "kcal": 30,
+     "protein_g": 0.5,
+     "carbs_g": 7.0,
+     "fat_g": 0.0
+    },
+    {
+     "name": "Agar-agar merah muda",
+     "description": "Potongan agar-agar atau nata berwarna merah muda yang kenyal. Kalorinya berasal dari gula dan sedikit karbohidrat.",
+     "tags": [
+      "Kenyal",
+      "Manis"
+     ],
+     "portion": "±30 g",
+     "kcal": 20,
+     "protein_g": 0.0,
+     "carbs_g": 5.0,
+     "fat_g": 0.0
+    },
+    {
+     "name": "Buah kuning",
+     "description": "Potongan buah berwarna kuning, kemungkinan nangka atau mangga dalam sirup. Kalorinya dari gula alami buah dan sirup.",
+     "tags": [
+      "Buah",
+      "Serat"
+     ],
+     "portion": "±30 g",
+     "kcal": 35,
+     "protein_g": 0.5,
+     "carbs_g": 8.0,
+     "fat_g": 0.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 6,
+   "time": "19:45",
+   "photo": "sate-ayam.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Sate Ayam",
+     "description": "Potongan daging ayam panggang di tusuk bambu, dibumbui kecap manis dan rempah. Kalorinya terutama berasal dari protein ayam dan lemak dari kulit serta bumbu olesan.",
+     "tags": [
+      "Dipanggang",
+      "Sumber protein",
+      "Karbo sedang"
+     ],
+     "portion": "8 tusuk (±150 g)",
+     "kcal": 300,
+     "protein_g": 30.0,
+     "carbs_g": 6.0,
+     "fat_g": 16.0
+    },
+    {
+     "name": "Bumbu Kacang",
+     "description": "Saus kacang tanah yang dimasak dengan kecap, gula merah, dan cabai. Kalorinya berasal dari lemak kacang tanah dan gula.",
+     "tags": [
+      "Lemak nabati",
+      "Saus",
+      "Karbo sedang"
+     ],
+     "portion": "±4 sdm (±60 g)",
+     "kcal": 190,
+     "protein_g": 6.0,
+     "carbs_g": 14.0,
+     "fat_g": 12.0
+    },
+    {
+     "name": "Bawang Merah",
+     "description": "Irisan bawang merah mentah sebagai pelengkap. Kandungan kalorinya sangat kecil.",
+     "tags": [
+      "Pelengkap",
+      "Rendah kalori"
+     ],
+     "portion": "±10 g",
+     "kcal": 4,
+     "protein_g": 0.2,
+     "carbs_g": 1.0,
+     "fat_g": 0.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 5,
+   "time": "07:10",
+   "photo": "nasi-uduk.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Nasi putih",
+     "description": "Nasi putih kukus yang menjadi sumber energi utama hidangan ini. Kalorinya hampir seluruhnya berasal dari karbohidrat.",
+     "tags": [
+      "Karbo tinggi",
+      "Sumber energi"
+     ],
+     "portion": "1 piring kecil (±120 g)",
+     "kcal": 156,
+     "protein_g": 3.2,
+     "carbs_g": 34.0,
+     "fat_g": 0.3
+    },
+    {
+     "name": "Kerupuk",
+     "description": "Kerupuk goreng berwarna kuning pucat yang renyah. Kalorinya berasal dari pati tapioka dan minyak goreng.",
+     "tags": [
+      "Digoreng",
+      "Karbo tinggi"
+     ],
+     "portion": "±15 g (sekitar 4 keping)",
+     "kcal": 70,
+     "protein_g": 1.0,
+     "carbs_g": 9.0,
+     "fat_g": 3.5
+    },
+    {
+     "name": "Telur bumbu merah",
+     "description": "Telur rebus yang dilumuri sambal merah dan ditaburi bawang goreng. Protein berasal dari telur, sedangkan lemak berasal dari minyak penggorengan.",
+     "tags": [
+      "Sumber protein",
+      "Digoreng"
+     ],
+     "portion": "1 butir (±60 g)",
+     "kcal": 120,
+     "protein_g": 8.0,
+     "carbs_g": 3.0,
+     "fat_g": 8.0
+    },
+    {
+     "name": "Bihun goreng",
+     "description": "Bihun tipis yang ditumis dengan bumbu. Kalorinya berasal dari karbohidrat bihun dan minyak tumisan.",
+     "tags": [
+      "Digoreng",
+      "Karbo tinggi"
+     ],
+     "portion": "1 genggam (±60 g)",
+     "kcal": 180,
+     "protein_g": 2.5,
+     "carbs_g": 28.0,
+     "fat_g": 6.0
+    },
+    {
+     "name": "Bawang goreng",
+     "description": "Irisan bawang merah goreng kering yang memberi aroma dan rasa gurih. Kalorinya sebagian besar berasal dari lemak penggorengan.",
+     "tags": [
+      "Digoreng",
+      "Penambah rasa"
+     ],
+     "portion": "±5 g",
+     "kcal": 25,
+     "protein_g": 0.5,
+     "carbs_g": 2.0,
+     "fat_g": 2.0
+    },
+    {
+     "name": "Sambal kacang",
+     "description": "Saus cokelat kental dari kacang tanah yang digiling dengan bumbu. Kalorinya berasal dari lemak dan protein kacang.",
+     "tags": [
+      "Sumber lemak",
+      "Sumber protein nabati"
+     ],
+     "portion": "±30 g (2 sendok makan)",
+     "kcal": 90,
+     "protein_g": 4.0,
+     "carbs_g": 5.0,
+     "fat_g": 6.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 5,
+   "time": "12:20",
+   "photo": "mie-ayam.jpg",
+   "confidence": "low",
+   "items": [
+    {
+     "name": "Mie kuning",
+     "description": "Mie telur kuning yang menjadi sumber energi utama hidangan ini. Kalorinya berasal dari karbohidrat pati gandum dan sedikit lemak dari telur.",
+     "tags": [
+      "Karbo tinggi",
+      "Sumber energi"
+     ],
+     "portion": "1 porsi, ±150 g matang",
+     "kcal": 207,
+     "protein_g": 7.0,
+     "carbs_g": 37.0,
+     "fat_g": 3.0
+    },
+    {
+     "name": "Irisan daging kecap",
+     "description": "Potongan daging sapi atau ayam yang dimasak dengan bumbu kecap. Menjadi sumber protein hewani, dengan lemak dari daging itu sendiri.",
+     "tags": [
+      "Sumber protein",
+      "Lemak sedang"
+     ],
+     "portion": "±60 g",
+     "kcal": 150,
+     "protein_g": 16.0,
+     "carbs_g": 2.0,
+     "fat_g": 9.0
+    },
+    {
+     "name": "Bakso",
+     "description": "Bola bakso berwarna putih, kemungkinan bakso ikan atau sapi, yang dibuat dari daging giling dan tepung. Kalori utamanya berasal dari protein dan tepung kanji.",
+     "tags": [
+      "Sumber protein",
+      "Olahan"
+     ],
+     "portion": "3 butir",
+     "kcal": 120,
+     "protein_g": 10.0,
+     "carbs_g": 8.0,
+     "fat_g": 6.0
+    },
+    {
+     "name": "Sawi hijau",
+     "description": "Sayuran hijau yang menambah serat dan vitamin. Kandungan kalorinya sangat rendah.",
+     "tags": [
+      "Serat",
+      "Vitamin"
+     ],
+     "portion": "±30 g",
+     "kcal": 5,
+     "protein_g": 0.5,
+     "carbs_g": 1.0,
+     "fat_g": 0.0
+    },
+    {
+     "name": "Sawi hijau",
+     "description": "Sayuran hijau yang menambah serat dan vitamin. Kandungan kalorinya sangat rendah.",
+     "tags": [
+      "Serat",
+      "Vitamin"
+     ],
+     "portion": "±30 g",
+     "kcal": 5,
+     "protein_g": 0.5,
+     "carbs_g": 1.0,
+     "fat_g": 0.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 5,
+   "time": "16:05",
+   "photo": "pisang-goreng.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Pisang goreng",
+     "description": "Pisang yang dibalut adonan tepung lalu digoreng hingga kuning keemasan. Kalorinya berasal dari karbohidrat pisang dan lemak minyak goreng yang terserap ke dalam adonan.",
+     "tags": [
+      "Digoreng",
+      "Karbo tinggi",
+      "Energi tinggi"
+     ],
+     "portion": "2 buah, ±140 g",
+     "kcal": 330,
+     "protein_g": 4.0,
+     "carbs_g": 42.0,
+     "fat_g": 16.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 5,
+   "time": "19:15",
+   "photo": "pecel-lele.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Ikan goreng",
+     "description": "Ikan utuh yang digoreng hingga kecokelatan dan disajikan di atas piring. Kalorinya terutama berasal dari lemak hasil gorengan dan protein ikan.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein"
+     ],
+     "portion": "1 ekor (±120 g)",
+     "kcal": 250,
+     "protein_g": 22.0,
+     "carbs_g": 5.0,
+     "fat_g": 16.0
+    },
+    {
+     "name": "Nasi putih",
+     "description": "Nasi putih kukus yang disajikan di piring. Sumber kalori utamanya adalah karbohidrat.",
+     "tags": [
+      "Karbo tinggi"
+     ],
+     "portion": "1 piring (±150 g)",
+     "kcal": 195,
+     "protein_g": 4.0,
+     "carbs_g": 43.0,
+     "fat_g": 0.4
+    },
+    {
+     "name": "Sambal",
+     "description": "Sambal merah yang disajikan di atas ikan dan nasi. Kalorinya berasal dari minyak dan gula dalam bumbu, dengan sedikit karbohidrat.",
+     "tags": [
+      "Pedas",
+      "Bumbu"
+     ],
+     "portion": "±50 g (sebagian di ikan, sebagian di nasi)",
+     "kcal": 60,
+     "protein_g": 1.5,
+     "carbs_g": 7.5,
+     "fat_g": 3.0
+    },
+    {
+     "name": "Lalapan kemangi",
+     "description": "Daun kemangi segar sebagai pelengkap. Kontribusi kalorinya sangat kecil, tetapi menambah serat dan aroma.",
+     "tags": [
+      "Serat",
+      "Sayur"
+     ],
+     "portion": "±10 g",
+     "kcal": 3,
+     "protein_g": 0.3,
+     "carbs_g": 0.5,
+     "fat_g": 0.1
+    }
+   ]
+  },
+  {
+   "daysAgo": 4,
+   "time": "06:55",
+   "photo": "lontong-sayur.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Kerupuk merah",
+     "description": "Kerupuk udang berwarna merah muda yang digoreng dan renyah. Kalorinya berasal dari pati tapioka dan sedikit lemak dari penggorengan.",
+     "tags": [
+      "Digoreng",
+      "Karbo tinggi"
+     ],
+     "portion": "±5 keping (±20 g)",
+     "kcal": 100,
+     "protein_g": 2.0,
+     "carbs_g": 12.0,
+     "fat_g": 5.0
+    },
+    {
+     "name": "Telur rebus",
+     "description": "Telur ayam rebus yang sudah dikupas dan dimasak dalam bumbu kuah. Kalorinya terutama dari protein dan lemak kuning telur.",
+     "tags": [
+      "Sumber protein"
+     ],
+     "portion": "1 butir (±50 g)",
+     "kcal": 78,
+     "protein_g": 6.3,
+     "carbs_g": 0.6,
+     "fat_g": 5.3
+    },
+    {
+     "name": "Lontong",
+     "description": "Nasi yang dimasak dalam daun pisang hingga padat, lalu dipotong. Sumber kalori utamanya adalah karbohidrat dari beras.",
+     "tags": [
+      "Karbo tinggi"
+     ],
+     "portion": "±2-3 potong (±100 g)",
+     "kcal": 130,
+     "protein_g": 2.5,
+     "carbs_g": 29.0,
+     "fat_g": 0.3
+    },
+    {
+     "name": "Kacang panjang",
+     "description": "Sayuran hijau panjang yang dimasak dalam kuah bumbu. Kalorinya rendah dan menyumbang serat.",
+     "tags": [
+      "Serat",
+      "Sayur"
+     ],
+     "portion": "±50 g",
+     "kcal": 20,
+     "protein_g": 1.5,
+     "carbs_g": 3.5,
+     "fat_g": 0.2
+    },
+    {
+     "name": "Nangka muda",
+     "description": "Potongan nangka muda yang dimasak dengan bumbu dan santan. Kalorinya sedang, dari karbohidrat alami dan sedikit lemak santan.",
+     "tags": [
+      "Serat",
+      "Sayur"
+     ],
+     "portion": "±80 g",
+     "kcal": 60,
+     "protein_g": 1.0,
+     "carbs_g": 10.0,
+     "fat_g": 2.0
+    },
+    {
+     "name": "Tahu goreng",
+     "description": "Tahu yang digoreng hingga kekuningan, sumber protein nabati. Kalorinya cukup tinggi karena minyak goreng yang terserap.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein"
+     ],
+     "portion": "1 potong (±40 g)",
+     "kcal": 100,
+     "protein_g": 6.0,
+     "carbs_g": 3.0,
+     "fat_g": 7.0
+    },
+    {
+     "name": "Sambal merah",
+     "description": "Sambal cabai merah yang memberi rasa pedas. Kalorinya kecil, dari minyak dan sedikit gula.",
+     "tags": [
+      "Pedas"
+     ],
+     "portion": "1 sendok makan (±15 g)",
+     "kcal": 20,
+     "protein_g": 0.5,
+     "carbs_g": 2.5,
+     "fat_g": 1.0
+    },
+    {
+     "name": "Kuah santan",
+     "description": "Kuah kuning berbumbu dengan santan, yang menjadi sumber lemak utama pada hidangan ini.",
+     "tags": [
+      "Berkuah",
+      "Santan"
+     ],
+     "portion": "±100 ml",
+     "kcal": 120,
+     "protein_g": 1.0,
+     "carbs_g": 4.0,
+     "fat_g": 11.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 4,
+   "time": "12:40",
+   "photo": "nasi-campur.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Nasi putih",
+     "description": "Nasi putih kukus sebagai sumber karbohidrat utama. Kalorinya hampir seluruhnya berasal dari pati.",
+     "tags": [
+      "Karbo tinggi",
+      "Kukus"
+     ],
+     "portion": "1 piring kecil, ±150 g",
+     "kcal": 195,
+     "protein_g": 4.0,
+     "carbs_g": 43.0,
+     "fat_g": 0.4
+    },
+    {
+     "name": "Ikan goreng tepung",
+     "description": "Fillet ikan berlapis adonan tepung yang digoreng renyah. Kalori berasal dari protein ikan dan lemak serta karbo dari tepung gorengan.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein"
+     ],
+     "portion": "2 potong, ±100 g",
+     "kcal": 280,
+     "protein_g": 22.0,
+     "carbs_g": 14.0,
+     "fat_g": 15.0
+    },
+    {
+     "name": "Ikan kecil goreng",
+     "description": "Ikan kecil utuh yang digoreng sampai kering dan renyah. Dagingnya kaya protein, sementara lemak berasal dari proses penggorengan.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein",
+      "Kalsium"
+     ],
+     "portion": "±60 g",
+     "kcal": 180,
+     "protein_g": 12.0,
+     "carbs_g": 3.0,
+     "fat_g": 13.0
+    },
+    {
+     "name": "Tahu goreng",
+     "description": "Tahu kedelai yang digoreng hingga kuning kecokelatan. Sumber protein nabati dengan tambahan lemak dari minyak goreng.",
+     "tags": [
+      "Digoreng",
+      "Protein nabati"
+     ],
+     "portion": "1 potong, ±50 g",
+     "kcal": 80,
+     "protein_g": 5.0,
+     "carbs_g": 3.0,
+     "fat_g": 6.0
+    },
+    {
+     "name": "Tempe goreng",
+     "description": "Tempe kedelai fermentasi yang digoreng. Protein dan serat didapat dari kedelai, lemak dari minyak goreng.",
+     "tags": [
+      "Digoreng",
+      "Protein nabati",
+      "Serat"
+     ],
+     "portion": "1 potong, ±40 g",
+     "kcal": 100,
+     "protein_g": 6.0,
+     "carbs_g": 6.0,
+     "fat_g": 6.0
+    },
+    {
+     "name": "Perkedel jagung goreng",
+     "description": "Jagung manis yang dicampur adonan tepung lalu digoreng. Karbohidrat dan lemak berasal dari jagung dan tepung serta minyak gorengan.",
+     "tags": [
+      "Digoreng",
+      "Karbo tinggi"
+     ],
+     "portion": "±50 g",
+     "kcal": 130,
+     "protein_g": 3.0,
+     "carbs_g": 16.0,
+     "fat_g": 6.0
+    },
+    {
+     "name": "Bayam tumis",
+     "description": "Sayuran hijau yang ditumis ringan. Rendah kalori dengan sumber serat, vitamin, dan zat besi.",
+     "tags": [
+      "Serat",
+      "Sayur"
+     ],
+     "portion": "±60 g",
+     "kcal": 40,
+     "protein_g": 3.0,
+     "carbs_g": 5.0,
+     "fat_g": 1.0
+    },
+    {
+     "name": "Lalapan",
+     "description": "Daun segar seperti kemangi dan timun. Hampir tidak mengandung kalori, namun kaya serat dan air.",
+     "tags": [
+      "Serat",
+      "Segar"
+     ],
+     "portion": "±30 g",
+     "kcal": 10,
+     "protein_g": 1.0,
+     "carbs_g": 2.0,
+     "fat_g": 0.0
+    },
+    {
+     "name": "Sambal terasi",
+     "description": "Sambal cabai merah dengan terasi dan perasan jeruk limau. Kalorinya kecil, berasal dari cabai, minyak, dan sedikit gula.",
+     "tags": [
+      "Pedas",
+      "Bumbu"
+     ],
+     "portion": "1 mangkuk kecil, ±30 g",
+     "kcal": 35,
+     "protein_g": 1.0,
+     "carbs_g": 4.0,
+     "fat_g": 2.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 4,
+   "time": "19:30",
+   "photo": "bakso.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Bakso sapi",
+     "description": "Bola daging sapi giling yang kenyal, dimakan dalam kuah. Kalorinya terutama berasal dari protein daging dan sedikit lemak serta tepung tapioka pengisi.",
+     "tags": [
+      "Sumber protein",
+      "Lemak sedang"
+     ],
+     "portion": "5 butir (±100 g)",
+     "kcal": 190,
+     "protein_g": 14.0,
+     "carbs_g": 6.0,
+     "fat_g": 12.0
+    },
+    {
+     "name": "Bihun",
+     "description": "Soun tipis dari tepung beras yang direbus dan dicampur ke dalam kuah. Hampir seluruh kalorinya berasal dari karbohidrat.",
+     "tags": [
+      "Karbo tinggi",
+      "Rendah lemak"
+     ],
+     "portion": "1 genggam (±80 g matang)",
+     "kcal": 90,
+     "protein_g": 0.5,
+     "carbs_g": 21.0,
+     "fat_g": 0.0
+    },
+    {
+     "name": "Mie kuning",
+     "description": "Mie telur kuning yang direbus, memberi karbohidrat dan sedikit protein dari telur.",
+     "tags": [
+      "Karbo tinggi",
+      "Mengandung telur"
+     ],
+     "portion": "1 gulung kecil (±50 g matang)",
+     "kcal": 70,
+     "protein_g": 2.5,
+     "carbs_g": 12.0,
+     "fat_g": 1.0
+    },
+    {
+     "name": "Sawi hijau",
+     "description": "Sayuran hijau rebus yang menambah serat dan vitamin, dengan kalori yang sangat rendah.",
+     "tags": [
+      "Serat",
+      "Rendah kalori"
+     ],
+     "portion": "±30 g",
+     "kcal": 5,
+     "protein_g": 0.8,
+     "carbs_g": 1.0,
+     "fat_g": 0.1
+    },
+    {
+     "name": "Bawang goreng",
+     "description": "Irisan bawang merah goreng sebagai taburan aroma. Kalorinya berasal dari minyak penggorengan dan karbohidrat bawang.",
+     "tags": [
+      "Digoreng",
+      "Taburan"
+     ],
+     "portion": "1 sdm (±5 g)",
+     "kcal": 22,
+     "protein_g": 0.2,
+     "carbs_g": 2.5,
+     "fat_g": 2.0
+    },
+    {
+     "name": "Kuah bakso",
+     "description": "Kaldu daging sapi bening yang diberi bumbu dan penyedap. Kalorinya kecil, sebagian besar dari lemak dan garam dalam kaldu.",
+     "tags": [
+      "Kuah",
+      "Tinggi natrium"
+     ],
+     "portion": "±250 ml",
+     "kcal": 40,
+     "protein_g": 2.0,
+     "carbs_g": 2.0,
+     "fat_g": 2.0
+    },
+    {
+     "name": "Daun bawang",
+     "description": "Irisan daun bawang segar sebagai penyedap. Kontribusi kalorinya sangat kecil.",
+     "tags": [
+      "Penyedap",
+      "Rendah kalori"
+     ],
+     "portion": "1 sdm (±3 g)",
+     "kcal": 1,
+     "protein_g": 0.0,
+     "carbs_g": 0.2,
+     "fat_g": 0.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 3,
+   "time": "07:25",
+   "photo": "nasi-kuning.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Nasi kuning",
+     "description": "Nasi yang dimasak dengan santan dan kunyit, sehingga warnanya kuning. Kalorinya terutama berasal dari karbohidrat beras dan lemak santan.",
+     "tags": [
+      "Karbo tinggi",
+      "Santan"
+     ],
+     "portion": "1 piring, ±150 g",
+     "kcal": 230,
+     "protein_g": 4.0,
+     "carbs_g": 44.0,
+     "fat_g": 5.0
+    },
+    {
+     "name": "Telur dadar iris",
+     "description": "Telur dadar tipis yang diiris memanjang. Kalorinya berasal dari protein telur dan lemak minyak penggorengan.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein"
+     ],
+     "portion": "1 butir telur, ±50 g",
+     "kcal": 90,
+     "protein_g": 6.0,
+     "carbs_g": 1.0,
+     "fat_g": 7.0
+    },
+    {
+     "name": "Timun",
+     "description": "Irisan mentimun segar yang rendah kalori. Memberi serat dan kesegaran pada hidangan.",
+     "tags": [
+      "Serat",
+      "Rendah kalori"
+     ],
+     "portion": "±80 g",
+     "kcal": 12,
+     "protein_g": 0.5,
+     "carbs_g": 2.5,
+     "fat_g": 0.1
+    },
+    {
+     "name": "Telur rebus",
+     "description": "Telur rebus yang dibelah dua. Kalorinya berasal dari protein dan lemak kuning telur.",
+     "tags": [
+      "Sumber protein"
+     ],
+     "portion": "1 butir, ±50 g",
+     "kcal": 78,
+     "protein_g": 6.0,
+     "carbs_g": 0.6,
+     "fat_g": 5.0
+    },
+    {
+     "name": "Ayam bakar",
+     "description": "Potongan ayam berbumbu kecap dan rempah yang dibakar atau digoreng hingga kecokelatan. Kalorinya berasal dari protein daging dan lemak kulit.",
+     "tags": [
+      "Sumber protein",
+      "Bumbu kecap"
+     ],
+     "portion": "1 potong paha, ±100 g",
+     "kcal": 200,
+     "protein_g": 22.0,
+     "carbs_g": 5.0,
+     "fat_g": 11.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 3,
+   "time": "12:50",
+   "photo": "soto-ayam.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Soto ayam",
+     "description": "Sup kuning berkuah bening dengan suwiran ayam, tauge, daun seledri, dan bawang goreng. Kalorinya berasal dari protein ayam dan lemak yang larut di kuah.",
+     "tags": [
+      "Berkuah",
+      "Sumber protein",
+      "Sayur"
+     ],
+     "portion": "1 mangkuk (±350 g)",
+     "kcal": 280,
+     "protein_g": 18.0,
+     "carbs_g": 22.0,
+     "fat_g": 13.0
+    },
+    {
+     "name": "Nasi putih",
+     "description": "Nasi putih kukus yang menjadi sumber karbohidrat utama. Hampir seluruh kalorinya berasal dari pati.",
+     "tags": [
+      "Karbo tinggi",
+      "Pokok"
+     ],
+     "portion": "1 piring (±150 g)",
+     "kcal": 200,
+     "protein_g": 4.0,
+     "carbs_g": 44.0,
+     "fat_g": 0.5
+    },
+    {
+     "name": "Kerupuk udang",
+     "description": "Kerupuk udang berwarna merah muda dan putih yang digoreng sebagai pelengkap. Kalorinya didominasi karbohidrat dan lemak dari proses menggoreng.",
+     "tags": [
+      "Digoreng",
+      "Camilan",
+      "Karbo tinggi"
+     ],
+     "portion": "±6 keping (±20 g)",
+     "kcal": 100,
+     "protein_g": 2.0,
+     "carbs_g": 12.0,
+     "fat_g": 5.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 3,
+   "time": "15:40",
+   "photo": "batagor.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Pangsit goreng (kulit pangsit)",
+     "description": "Kulit pangsit tipis yang digoreng hingga renyah, tampaknya tanpa isian. Kalorinya berasal terutama dari karbohidrat tepung terigu dan lemak goreng yang terserap.",
+     "tags": [
+      "Digoreng",
+      "Karbo tinggi",
+      "Renyah"
+     ],
+     "portion": "±10 potong (±40 g)",
+     "kcal": 185,
+     "protein_g": 5.0,
+     "carbs_g": 25.0,
+     "fat_g": 9.0
+    },
+    {
+     "name": "Saus cabai kecap",
+     "description": "Saus berwarna cokelat kemerahan dengan cabai, bawang putih, dan kemungkinan kecap atau gula. Kalorinya berasal dari gula dan karbohidrat, dengan kandungan lemak yang sangat sedikit.",
+     "tags": [
+      "Pedas",
+      "Kaya gula",
+      "Rendah lemak"
+     ],
+     "portion": "1 mangkuk kecil (±30 g)",
+     "kcal": 50,
+     "protein_g": 1.0,
+     "carbs_g": 8.0,
+     "fat_g": 1.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 3,
+   "time": "20:10",
+   "photo": "martabak-manis.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Martabak Manis",
+     "description": "Martabak manis adalah kue serabi tebal yang dimasak di atas wajan dan diisi cokelat, keju, atau kacang. Kalorinya berasal dari gula, tepung, mentega atau margarin, serta isian cokelat dan keju.",
+     "tags": [
+      "Manis",
+      "Karbo tinggi",
+      "Lemak tinggi"
+     ],
+     "portion": "1 potong (±90 g)",
+     "kcal": 280,
+     "protein_g": 5.0,
+     "carbs_g": 38.0,
+     "fat_g": 12.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 2,
+   "time": "07:50",
+   "photo": "nasi-goreng.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Nasi goreng",
+     "description": "Nasi goreng berbumbu kecap dan bawang, berwarna kecokelatan. Kalorinya berasal terutama dari karbohidrat nasi dan minyak tumisan.",
+     "tags": [
+      "Digoreng",
+      "Karbo tinggi"
+     ],
+     "portion": "1 piring, ±200 g",
+     "kcal": 320,
+     "protein_g": 7.0,
+     "carbs_g": 42.0,
+     "fat_g": 13.0
+    },
+    {
+     "name": "Telur mata sapi",
+     "description": "Telur goreng dengan kuning telur utuh dan putih yang matang. Sumber protein dan lemak dari telur serta minyak penggorengan.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein"
+     ],
+     "portion": "1 butir",
+     "kcal": 100,
+     "protein_g": 6.0,
+     "carbs_g": 0.5,
+     "fat_g": 8.0
+    },
+    {
+     "name": "Mentimun",
+     "description": "Irisan mentimun segar sebagai pelengkap. Rendah kalori dan kaya air serta serat.",
+     "tags": [
+      "Serat",
+      "Segar"
+     ],
+     "portion": "±50 g",
+     "kcal": 8,
+     "protein_g": 0.3,
+     "carbs_g": 2.0,
+     "fat_g": 0.1
+    },
+    {
+     "name": "Ayam goreng",
+     "description": "Potongan daging ayam goreng atau panggang yang tampak berkulit. Kalorinya terutama dari protein dan lemak kulit.",
+     "tags": [
+      "Sumber protein",
+      "Digoreng"
+     ],
+     "portion": "±80 g",
+     "kcal": 200,
+     "protein_g": 20.0,
+     "carbs_g": 2.0,
+     "fat_g": 12.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 2,
+   "time": "12:15",
+   "photo": "gado-gado.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Tahu goreng",
+     "description": "Tahu goreng yang dilumuri bumbu kacang. Kalorinya berasal dari minyak penggorengan dan protein kedelai.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein"
+     ],
+     "portion": "2 potong, ±100 g",
+     "kcal": 170,
+     "protein_g": 12.0,
+     "carbs_g": 4.0,
+     "fat_g": 12.0
+    },
+    {
+     "name": "Bumbu kacang",
+     "description": "Saus kacang kental berbahan kacang tanah, gula merah, dan cabai. Kalorinya terutama dari lemak dan karbohidrat kacang tanah.",
+     "tags": [
+      "Lemak sehat",
+      "Protein nabati"
+     ],
+     "portion": "3 sendok makan, ±60 g",
+     "kcal": 190,
+     "protein_g": 7.0,
+     "carbs_g": 10.0,
+     "fat_g": 14.0
+    },
+    {
+     "name": "Kacang panjang",
+     "description": "Sayuran hijau rebus yang rendah kalori dan kaya serat. Kandungan kalorinya sangat kecil.",
+     "tags": [
+      "Serat",
+      "Sayuran"
+     ],
+     "portion": "±50 g",
+     "kcal": 15,
+     "protein_g": 1.5,
+     "carbs_g": 3.0,
+     "fat_g": 0.2
+    },
+    {
+     "name": "Kol",
+     "description": "Kol rebus atau kukus yang sangat rendah kalori dan kaya air serta serat.",
+     "tags": [
+      "Serat",
+      "Sayuran"
+     ],
+     "portion": "±50 g",
+     "kcal": 12,
+     "protein_g": 0.6,
+     "carbs_g": 2.5,
+     "fat_g": 0.1
+    },
+    {
+     "name": "Telur rebus",
+     "description": "Setengah butir telur rebus. Sumber protein hewani dengan kalori dari protein dan lemak kuning telur.",
+     "tags": [
+      "Sumber protein"
+     ],
+     "portion": "½ butir, ±25 g",
+     "kcal": 35,
+     "protein_g": 3.0,
+     "carbs_g": 0.3,
+     "fat_g": 2.5
+    },
+    {
+     "name": "Kerupuk putih",
+     "description": "Kerupuk udang atau kanji yang digoreng. Kalorinya berasal dari pati dan minyak goreng.",
+     "tags": [
+      "Digoreng",
+      "Karbo tinggi"
+     ],
+     "portion": "6 keping, ±20 g",
+     "kcal": 100,
+     "protein_g": 1.0,
+     "carbs_g": 12.0,
+     "fat_g": 5.0
+    },
+    {
+     "name": "Bawang goreng",
+     "description": "Irisan bawang merah yang digoreng kering sebagai taburan. Kalorinya dominan dari lemak sisa penggorengan.",
+     "tags": [
+      "Digoreng",
+      "Bumbu"
+     ],
+     "portion": "1 sendok makan, ±5 g",
+     "kcal": 25,
+     "protein_g": 0.3,
+     "carbs_g": 1.5,
+     "fat_g": 2.0
+    },
+    {
+     "name": "Lontong",
+     "description": "Ketupat nasi yang dipotong tipis-tipis, terlihat di bawah bumbu. Kalorinya utama dari karbohidrat beras. Perkiraan karena sebagian tertutup saus.",
+     "tags": [
+      "Karbo tinggi"
+     ],
+     "portion": "±50 g",
+     "kcal": 70,
+     "protein_g": 1.5,
+     "carbs_g": 16.0,
+     "fat_g": 0.2
+    }
+   ]
+  },
+  {
+   "daysAgo": 2,
+   "time": "15:30",
+   "photo": "rujak-buah.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Bumbu kacang (saus kacang manis)",
+     "description": "Saus kental dari kacang tanah yang digiling dengan gula merah dan air asam, melapisi potongan buah. Kalori utamanya berasal dari lemak dan protein kacang.",
+     "tags": [
+      "Sumber lemak",
+      "Sumber protein",
+      "Gula merah"
+     ],
+     "portion": "±40 g (2 sdm)",
+     "kcal": 230,
+     "protein_g": 9.0,
+     "carbs_g": 14.0,
+     "fat_g": 17.0
+    },
+    {
+     "name": "Apel",
+     "description": "Potongan apel merah yang segar dengan kulit. Kalorinya sebagian besar dari karbohidrat alami dan serat.",
+     "tags": [
+      "Serat",
+      "Karbo alami"
+     ],
+     "portion": "±50 g (3 potong tipis)",
+     "kcal": 26,
+     "protein_g": 0.1,
+     "carbs_g": 7.0,
+     "fat_g": 0.1
+    },
+    {
+     "name": "Pir",
+     "description": "Potongan pir hijau yang renyah dan manis. Kalorinya berasal dari gula alami dan serat.",
+     "tags": [
+      "Serat",
+      "Karbo alami"
+     ],
+     "portion": "±40 g (2 potong)",
+     "kcal": 23,
+     "protein_g": 0.2,
+     "carbs_g": 6.0,
+     "fat_g": 0.1
+    },
+    {
+     "name": "Mangga muda",
+     "description": "Irisan mangga yang masih agak asam atau setengah matang. Kalorinya berasal dari karbohidrat alami.",
+     "tags": [
+      "Vitamin C",
+      "Karbo alami"
+     ],
+     "portion": "±30 g (2 potong)",
+     "kcal": 18,
+     "protein_g": 0.2,
+     "carbs_g": 4.5,
+     "fat_g": 0.1
+    },
+    {
+     "name": "Timun",
+     "description": "Irisan timun segar yang berair dan renyah. Kandungan kalorinya sangat rendah.",
+     "tags": [
+      "Rendah kalori",
+      "Serat"
+     ],
+     "portion": "±30 g (2 irisan)",
+     "kcal": 5,
+     "protein_g": 0.2,
+     "carbs_g": 1.0,
+     "fat_g": 0.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 1,
+   "time": "12:45",
+   "photo": "ayam-geprek.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Nasi putih",
+     "description": "Nasi putih yang dikepal di atas piring. Sumber kalorinya utama dari karbohidrat kompleks pati beras.",
+     "tags": [
+      "Karbo tinggi",
+      "Bebas lemak"
+     ],
+     "portion": "±150 g (1 porsi)",
+     "kcal": 195,
+     "protein_g": 4.0,
+     "carbs_g": 43.0,
+     "fat_g": 0.4
+    },
+    {
+     "name": "Ayam goreng sambal",
+     "description": "Potongan ayam goreng dengan kulit yang dilumuri sambal merah pedas. Kalorinya berasal dari lemak penggorengan dan kulit ayam, sedangkan protein dari dagingnya.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein",
+      "Pedas"
+     ],
+     "portion": "1 potong ayam (±150 g)",
+     "kcal": 350,
+     "protein_g": 24.0,
+     "carbs_g": 8.0,
+     "fat_g": 24.0
+    },
+    {
+     "name": "Timun",
+     "description": "Irisan timun segar dengan biji di tengahnya. Rendah kalori dan kaya air, dengan sedikit serat.",
+     "tags": [
+      "Serat",
+      "Rendah kalori"
+     ],
+     "portion": "2-3 iris (±30 g)",
+     "kcal": 5,
+     "protein_g": 0.2,
+     "carbs_g": 1.0,
+     "fat_g": 0.0
+    },
+    {
+     "name": "Daun seledri",
+     "description": "Daun seledri atau peterseli sebagai pelengkap hiasan. Kontribusi kalorinya sangat kecil.",
+     "tags": [
+      "Sayur hias",
+      "Rendah kalori"
+     ],
+     "portion": "±5 g (sejumput)",
+     "kcal": 2,
+     "protein_g": 0.2,
+     "carbs_g": 0.4,
+     "fat_g": 0.0
+    },
+    {
+     "name": "Bawang goreng",
+     "description": "Irisan bawang merah goreng renyah yang ditaburkan di atas nasi. Kalorinya berasal dari minyak hasil penggorengan.",
+     "tags": [
+      "Digoreng",
+      "Penyedap"
+     ],
+     "portion": "±5 g (sejumput)",
+     "kcal": 25,
+     "protein_g": 0.3,
+     "carbs_g": 3.0,
+     "fat_g": 2.5
+    }
+   ]
+  },
+  {
+   "daysAgo": 1,
+   "time": "16:15",
+   "photo": "siomay.jpg",
+   "confidence": "low",
+   "items": [
+    {
+     "name": "Lontong",
+     "description": "Nasi padat yang dimasak dalam daun pisang lalu dipotong-potong. Kalorinya berasal terutama dari karbohidrat beras.",
+     "tags": [
+      "Karbo tinggi",
+      "Padat energi"
+     ],
+     "portion": "3 potong (±90 g)",
+     "kcal": 117,
+     "protein_g": 2.5,
+     "carbs_g": 27.0,
+     "fat_g": 0.3
+    },
+    {
+     "name": "Tahu goreng",
+     "description": "Tahu yang digoreng hingga kecokelatan dan disajikan dengan kecap manis. Kalorinya berasal dari protein kedelai dan lemak minyak goreng.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein"
+     ],
+     "portion": "2 potong (±80 g)",
+     "kcal": 190,
+     "protein_g": 10.0,
+     "carbs_g": 3.0,
+     "fat_g": 12.0
+    },
+    {
+     "name": "Tempe goreng",
+     "description": "Tempe yang digoreng sampai garing di bagian luar. Kandungan proteinnya tinggi, sementara lemaknya berasal dari minyak goreng.",
+     "tags": [
+      "Digoreng",
+      "Sumber protein",
+      "Serat"
+     ],
+     "portion": "2 potong (±60 g)",
+     "kcal": 165,
+     "protein_g": 9.0,
+     "carbs_g": 8.0,
+     "fat_g": 10.0
+    },
+    {
+     "name": "Bumbu kacang",
+     "description": "Saus kacang tanah yang dicampur kecap dan bumbu cabai atau bawang. Kalorinya sebagian besar berasal dari lemak kacang tanah.",
+     "tags": [
+      "Lemak tinggi",
+      "Sumber protein nabati"
+     ],
+     "portion": "2 sendok makan (±30 g)",
+     "kcal": 180,
+     "protein_g": 6.0,
+     "carbs_g": 8.0,
+     "fat_g": 14.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 1,
+   "time": "19:20",
+   "photo": "rendang.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Buncis rebus",
+     "description": "Kacang panjang hijau yang direbus atau ditumis ringan. Kalorinya relatif rendah, dan sumber utamanya adalah karbohidrat serta serat.",
+     "tags": [
+      "Sayuran",
+      "Serat",
+      "Rendah kalori"
+     ],
+     "portion": "±100 g",
+     "kcal": 35,
+     "protein_g": 2.0,
+     "carbs_g": 7.0,
+     "fat_g": 0.2
+    },
+    {
+     "name": "Nasi kuning",
+     "description": "Nasi yang dimasak dengan kunyit dan santan atau minyak. Kalorinya terutama berasal dari karbohidrat nasi, dengan tambahan lemak dari santan atau minyak.",
+     "tags": [
+      "Karbo tinggi",
+      "Nasi"
+     ],
+     "portion": "1 porsi ±150 g",
+     "kcal": 210,
+     "protein_g": 4.0,
+     "carbs_g": 44.0,
+     "fat_g": 2.0
+    },
+    {
+     "name": "Semur daging sapi",
+     "description": "Potongan daging sapi yang dimasak dengan bumbu kecap, rempah, dan sedikit santan atau minyak hingga kental. Sumber protein utama, sementara lemak dan kalorinya berasal dari bumbu bersantan dan lemak daging.",
+     "tags": [
+      "Sumber protein",
+      "Digoreng",
+      "Berbumbu"
+     ],
+     "portion": "±120 g",
+     "kcal": 230,
+     "protein_g": 20.0,
+     "carbs_g": 6.0,
+     "fat_g": 14.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 0,
+   "time": "07:15",
+   "photo": "bubur-ayam.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Bubur ayam",
+     "description": "Bubur nasi lembut sebagai dasar hidangan. Sumber energi utamanya karbohidrat dari beras yang dimasak dengan banyak air.",
+     "tags": [
+      "Karbo tinggi",
+      "Berkuah"
+     ],
+     "portion": "1 mangkok, ±300 g",
+     "kcal": 200,
+     "protein_g": 5.0,
+     "carbs_g": 42.0,
+     "fat_g": 1.0
+    },
+    {
+     "name": "Suwiran ayam",
+     "description": "Daging ayam yang disuwir halus di atas bubur. Memberi protein utama pada hidangan.",
+     "tags": [
+      "Sumber protein"
+     ],
+     "portion": "±30 g",
+     "kcal": 50,
+     "protein_g": 7.0,
+     "carbs_g": 0.0,
+     "fat_g": 2.0
+    },
+    {
+     "name": "Bawang goreng",
+     "description": "Irisan bawang merah goreng renyah sebagai taburan. Kalorinya berasal dari minyak penggorengan.",
+     "tags": [
+      "Digoreng",
+      "Taburan"
+     ],
+     "portion": "±5 g",
+     "kcal": 25,
+     "protein_g": 0.5,
+     "carbs_g": 2.0,
+     "fat_g": 2.0
+    },
+    {
+     "name": "Pangsit goreng potong",
+     "description": "Kulit pangsit atau kerupuk kuning yang digoreng dan dipotong kecil. Kalorinya dominan dari karbohidrat dan lemak goreng.",
+     "tags": [
+      "Digoreng",
+      "Karbo tinggi"
+     ],
+     "portion": "±20 g",
+     "kcal": 80,
+     "protein_g": 1.0,
+     "carbs_g": 9.0,
+     "fat_g": 4.0
+    },
+    {
+     "name": "Bakso tusuk",
+     "description": "Bola bakso kecil yang ditusuk bambu. Protein dan lemak berasal dari daging dan adonan tepung.",
+     "tags": [
+      "Sumber protein",
+      "Tusuk"
+     ],
+     "portion": "3 butir, ±60 g",
+     "kcal": 110,
+     "protein_g": 6.0,
+     "carbs_g": 6.0,
+     "fat_g": 7.0
+    },
+    {
+     "name": "Daun bawang",
+     "description": "Irisan daun bawang segar sebagai penambah aroma. Kontribusi kalorinya sangat kecil.",
+     "tags": [
+      "Sayuran",
+      "Taburan"
+     ],
+     "portion": "±5 g",
+     "kcal": 2,
+     "protein_g": 0.0,
+     "carbs_g": 0.5,
+     "fat_g": 0.0
+    }
+   ]
+  },
+  {
+   "daysAgo": 0,
+   "time": "12:30",
+   "photo": "ayam-bakar.jpg",
+   "confidence": "medium",
+   "items": [
+    {
+     "name": "Ayam bakar",
+     "description": "Potongan paha-bawah ayam yang dibakar dengan bumbu kecap dan rempah, sehingga kulitnya kecokelatan dan agak gosong. Kalorinya berasal terutama dari lemak kulit dan daging ayam, dengan protein yang tinggi.",
+     "tags": [
+      "Dibakar",
+      "Sumber protein",
+      "Lemak tinggi"
+     ],
+     "portion": "1 potong (±180 g)",
+     "kcal": 340,
+     "protein_g": 28.0,
+     "carbs_g": 4.0,
+     "fat_g": 22.0
+    },
+    {
+     "name": "Nasi putih",
+     "description": "Nasi putih kukus yang disajikan sebagai pendamping lauk. Kalorinya hampir seluruhnya berasal dari karbohidrat.",
+     "tags": [
+      "Karbo tinggi",
+      "Pokok"
+     ],
+     "portion": "1 porsi (±150 g)",
+     "kcal": 195,
+     "protein_g": 4.0,
+     "carbs_g": 43.0,
+     "fat_g": 0.5
+    },
+    {
+     "name": "Sambal merah",
+     "description": "Sambal cabai merah yang diulek dengan bawang dan sedikit minyak, pedas dan segar. Kontribusi kalorinya kecil.",
+     "tags": [
+      "Pedas",
+      "Pelengkap"
+     ],
+     "portion": "1 mangkok kecil (±30 g)",
+     "kcal": 30,
+     "protein_g": 0.5,
+     "carbs_g": 4.0,
+     "fat_g": 1.5
+    },
+    {
+     "name": "Kecap manis",
+     "description": "Kecap manis yang kental dan berasa manis sebagai pelengkap celup. Kalorinya berasal dari gula di dalamnya.",
+     "tags": [
+      "Manis",
+      "Pelengkap"
+     ],
+     "portion": "1 mangkok kecil (±15 ml)",
+     "kcal": 40,
+     "protein_g": 0.5,
+     "carbs_g": 10.0,
+     "fat_g": 0.0
+    },
+    {
+     "name": "Lalapan acar",
+     "description": "Irisan mentimun, wortel, dan sayuran segar atau acar sebagai pelengkap. Rendah kalori dan kaya serat.",
+     "tags": [
+      "Serat",
+      "Rendah kalori"
+     ],
+     "portion": "1 porsi kecil (±40 g)",
+     "kcal": 15,
+     "protein_g": 0.5,
+     "carbs_g": 3.0,
+     "fat_g": 0.2
+    },
+    {
+     "name": "Jeruk limau",
+     "description": "Dua irisan jeruk limau (jeruk nipis) untuk memberi rasa asam segar pada ayam dan nasi. Kalorinya sangat sedikit.",
+     "tags": [
+      "Asam segar",
+      "Rendah kalori"
+     ],
+     "portion": "2 belahan (±20 g)",
+     "kcal": 6,
+     "protein_g": 0.2,
+     "carbs_g": 2.0,
+     "fat_g": 0.0
+    }
+   ]
+  }
+ ]
+}

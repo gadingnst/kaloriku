@@ -14,8 +14,8 @@ import dev.gading.kaloriku.BuildConfig
 import dev.gading.kaloriku.R
 import dev.gading.kaloriku.ServiceLocator
 import dev.gading.kaloriku.data.Meal
-import dev.gading.kaloriku.data.SampleData
 import dev.gading.kaloriku.databinding.ActivityHistoryBinding
+import dev.gading.kaloriku.demo.DemoLog
 import dev.gading.kaloriku.databinding.ItemDayBinding
 import dev.gading.kaloriku.databinding.ItemMealBinding
 import dev.gading.kaloriku.databinding.ItemWeekBarBinding
@@ -47,10 +47,10 @@ class HistoryActivity : BaseActivity() {
     binding.days.adapter = adapter
     binding.days.itemAnimator = null
 
-    // Sample days are a debugging aid for an empty log; the release build never offers them.
+    // The demo week (real photos, real model answers) is a debugging aid for an empty log; the release build has none.
     binding.seedSamples.isVisible = BuildConfig.DEBUG
     binding.seedSamples.setOnClickListener {
-      lifecycleScope.launch { SampleData.seed(ServiceLocator.database(this@HistoryActivity).mealDao(), ServiceLocator.clock) }
+      lifecycleScope.launch { DemoLog.replaceLog(this@HistoryActivity, ServiceLocator.database(this@HistoryActivity).mealDao(), ServiceLocator.clock) }
     }
 
     lifecycleScope.launch {

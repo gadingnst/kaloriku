@@ -1,82 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="title_today">Hari ini</string>
-  <string name="title_capture">Foto makanan</string>
-  <string name="title_result">Hasil deteksi</string>
-  <string name="title_history">Riwayat</string>
-  <string name="title_detail">Detail makanan</string>
-  <string name="title_settings">Pengaturan</string>
-
-  <string name="action_scan">Scan makanan</string>
-  <string name="action_history">Riwayat</string>
+  <!-- Today -->
+  <string name="greeting">Halo, Gading 👋</string>
   <string name="action_settings">Pengaturan</string>
-  <string name="action_share">Bagikan</string>
-  <string name="action_take_photo">Ambil foto</string>
-  <string name="action_pick_photo">Pilih dari galeri</string>
-  <string name="action_analyze">Analisis kalori</string>
-  <string name="action_retry">Coba lagi</string>
-  <string name="action_other_photo">Ganti foto</string>
-  <string name="action_save_log">Simpan ke log</string>
-  <string name="action_save">Simpan</string>
-  <string name="action_delete">Hapus</string>
-  <string name="action_cancel">Batal</string>
-  <string name="action_undo">Urungkan</string>
-  <string name="action_reset_defaults">Kembalikan bawaan</string>
-  <string name="action_remove_item">Hapus item</string>
-
-  <string name="summary_of_target">dari %1$d kkal</string>
-  <string name="summary_remaining">Sisa %1$d kkal</string>
-  <string name="summary_over">Lebih %1$d kkal dari target</string>
-  <string name="macros_line">Protein %1$s · Karbo %2$s · Lemak %3$s</string>
-  <string name="section_food_list">Makanan tercatat</string>
+  <string name="of_target">dari %1$s\nkkal</string>
+  <string name="macro_protein">Protein</string>
+  <string name="macro_carbs">Karbo</string>
+  <string name="macro_fat">Lemak</string>
+  <string name="macro_progress">%1$s / %2$s g</string>
+  <string name="remaining">Sisa &lt;b>%1$s kkal&lt;/b> lagi untuk hari ini.</string>
+  <string name="remaining_none">Target hari ini &lt;b>pas tercapai&lt;/b>.</string>
+  <string name="over_target">Lewat target &lt;b>%1$s kkal&lt;/b> hari ini.</string>
+  <string name="ring_description">%1$s dari %2$s kkal</string>
+  <string name="meals_today">Makan hari ini</string>
+  <string name="meal_count">%1$d kali</string>
   <string name="empty_today_title">Belum ada makanan hari ini</string>
-  <string name="empty_today_body">Ketuk Scan makanan untuk memotret makananmu, KaloriKu akan menghitung kalorinya.</string>
-  <string name="empty_day_title">Tidak ada catatan di hari ini</string>
-  <string name="empty_history_title">Riwayat masih kosong</string>
-  <string name="empty_history_body">Hari-hari dengan makanan tercatat akan muncul di sini.</string>
-  <string name="kcal_value">%1$d kkal</string>
-  <string name="entry_deleted">%1$s dihapus</string>
+  <string name="empty_today_body">Foto makananmu, nanti KaloriKu yang ngitung kalorinya.</string>
+  <string name="action_scan">Foto makananmu</string>
+  <string name="kcal_value">%1$s kkal</string>
+  <string name="meal_sub">%1$s · %2$s</string>
+  <string name="macros_short">P %1$s · K %2$s · L %3$s g</string>
 
-  <string name="capture_hint">Ambil foto makanan dari atas dengan cahaya cukup. Satu piring per foto memberi hasil terbaik.</string>
-  <string name="capture_empty">Belum ada foto</string>
-  <string name="capture_importing">Menyiapkan foto…</string>
-  <string name="capture_no_camera">Tidak ada aplikasi kamera di HP ini</string>
-  <string name="capture_import_failed">Foto tidak bisa dibuka</string>
+  <!-- Bottom navigation -->
+  <string name="nav_today">Hari ini</string>
+  <string name="nav_scan">Foto makanan</string>
+  <string name="nav_history">Riwayat</string>
 
-  <string name="result_loading">Menganalisis foto…</string>
-  <string name="result_loading_hint">Model AI sedang mengenali makanan dan menghitung kalori. Biasanya sekitar 10 detik.</string>
-  <string name="result_error_title">Analisis gagal</string>
-  <string name="result_no_food">Tidak ada makanan yang terdeteksi di foto ini.</string>
-  <string name="result_confidence">Keyakinan: %1$s</string>
-  <string name="result_total">Total %1$d kkal</string>
-  <string name="result_estimate_note">Angka adalah perkiraan AI. Ubah porsi atau kalori bila perlu sebelum menyimpan.</string>
-  <string name="result_saved">%1$d makanan disimpan</string>
-  <string name="result_nothing_to_save">Tidak ada item untuk disimpan</string>
+  <!-- Capture -->
+  <string name="title_capture">Foto makanan</string>
+  <string name="action_back">Kembali</string>
+  <string name="viewfinder_label">Taruh piring di dalam kotak</string>
+  <string name="camera_off_title">Kamera belum aktif</string>
+  <string name="camera_off_body">Izinkan kamera buat motret makanan langsung dari sini, atau pilih foto dari galeri.</string>
+  <string name="camera_denied_body">Izin kamera ditolak. Aktifkan di pengaturan aplikasi, atau pilih foto dari galeri.</string>
+  <string name="camera_failed_body">Kamera tidak bisa dibuka di HP ini. Pilih foto dari galeri.</string>
+  <string name="action_enable_camera">Aktifkan kamera</string>
+  <string name="action_open_app_settings">Buka pengaturan aplikasi</string>
+  <string name="action_pick">Galeri</string>
+  <string name="action_shoot">Ambil foto</string>
+  <string name="capture_tips">Tips: foto dari atas, cahaya cukup, satu piring per foto biar hitungannya lebih akurat.</string>
+  <string name="capture_preparing">Menyiapkan foto…</string>
+  <string name="capture_failed">Foto tidak bisa dibuka. Coba foto lain.</string>
+  <string name="capture_shot_failed">Gagal mengambil foto. Coba lagi.</string>
+  <string name="capture_no_gallery">Tidak ada aplikasi galeri di HP ini.</string>
 
-  <string name="field_name">Nama makanan</string>
-  <string name="field_portion">Porsi</string>
-  <string name="field_kcal">Kalori (kkal)</string>
-  <string name="field_protein">Protein (g)</string>
-  <string name="field_carbs">Karbohidrat (g)</string>
-  <string name="field_fat">Lemak (g)</string>
-  <string name="field_target">Target harian (kkal)</string>
-  <string name="field_base_url">Alamat API (OpenAI-compatible)</string>
-  <string name="field_model">Model</string>
-  <string name="error_required">Wajib diisi</string>
-  <string name="error_number">Masukkan angka 0 atau lebih</string>
+  <!-- Result -->
+  <string name="title_analyzing">Menganalisis</string>
+  <string name="title_result">Hasil</string>
+  <string name="loading_title">AI lagi ngenalin makananmu…</string>
+  <string name="loading_body">Biasanya sekitar 8 detik</string>
+  <string name="photo_description">Foto makanan</string>
+  <string name="error_title">Analisis gagal</string>
+  <string name="action_retry">Coba lagi</string>
+  <string name="action_retake">Foto ulang</string>
+  <string name="no_food_title">Tidak ada makanan terdeteksi</string>
+  <string name="no_food_body">AI tidak menemukan makanan di foto ini. Coba foto ulang dari atas dengan cahaya yang cukup.</string>
+  <string name="total_label">Perkiraan total</string>
+  <string name="confidence">Keyakinan: %1$s</string>
+  <string name="totals_macros">P &lt;b>%1$s&lt;/b> g · K &lt;b>%2$s&lt;/b> g · L &lt;b>%3$s&lt;/b> g</string>
+  <string name="detected_title">Terdeteksi di piring</string>
+  <string name="chip_protein">P %1$s g</string>
+  <string name="chip_carbs">K %1$s g</string>
+  <string name="chip_fat">L %1$s g</string>
+  <string name="portion_decrease">Kurangi porsi %1$s</string>
+  <string name="portion_increase">Tambah porsi %1$s</string>
+  <string name="portion_unknown">Porsi tidak diketahui</string>
+  <string name="result_note">Angka ini perkiraan AI dari foto. Ubah porsinya kalau beda dari yang kamu makan.</string>
+  <string name="action_save">Simpan</string>
+  <string name="saved">Tersimpan di makan hari ini</string>
+  <string name="nothing_to_save">Semua porsi masih 0×. Tambah porsi dulu sebelum menyimpan.</string>
 
-  <string name="detail_saved">Perubahan disimpan</string>
-  <string name="detail_delete_title">Hapus makanan ini?</string>
-  <string name="detail_delete_body">%1$s akan dihapus dari log.</string>
-  <string name="detail_logged_on">Dicatat %1$s</string>
+  <!-- History -->
+  <string name="title_history">Riwayat</string>
+  <string name="week_title">7 hari terakhir</string>
+  <string name="week_average">rata-rata %1$s kkal</string>
+  <string name="week_bar_description">%1$s: %2$s kkal</string>
+  <string name="week_bar_today_description">%1$s (hari ini): %2$s kkal</string>
+  <string name="legend_under">Di bawah target %1$s</string>
+  <string name="legend_over">Lewat target</string>
+  <string name="day_under">%1$d kali makan · %2$s kkal di bawah target</string>
+  <string name="day_over">%1$d kali makan · lewat target %2$s kkal</string>
+  <string name="day_on_target">%1$d kali makan · pas di target</string>
+  <string name="empty_history_title">Belum ada riwayat</string>
+  <string name="empty_history_body">Makanan dari hari-hari sebelumnya bakal muncul di sini.</string>
+  <string name="action_seed_samples">Isi data contoh (debug)</string>
 
-  <string name="settings_saved">Pengaturan disimpan</string>
-  <string name="settings_key_present">Kunci API: terpasang di build ini</string>
-  <string name="settings_key_missing">Kunci API: belum ada (isi nougate.key di local.properties lalu build ulang)</string>
-  <string name="settings_ai_section">Layanan AI</string>
-  <string name="settings_goal_section">Tujuan</string>
-
-  <string name="share_subject">Log kalori KaloriKu</string>
+  <!-- Detail -->
+  <string name="title_detail">Detail makan</string>
+  <string name="action_share">Bagikan</string>
+  <string name="detail_items_title">Isi piring</string>
+  <string name="detail_portion">%1$s · %2$s</string>
+  <string name="action_delete">Hapus dari catatan</string>
+  <string name="delete_title">Hapus catatan ini?</string>
+  <string name="delete_body">%1$s bakal dihapus dari catatan %2$s.</string>
+  <string name="delete_confirm">Hapus</string>
+  <string name="action_cancel">Batal</string>
+  <string name="deleted">Catatan dihapus</string>
   <string name="share_chooser">Bagikan lewat</string>
-  <string name="history_day_line">%1$d kkal · %2$d makanan</string>
+  <string name="share_header">%1$s (%2$s, %3$s)</string>
+  <string name="share_total">Total %1$s kkal · P %2$s g · K %3$s g · L %4$s g</string>
+  <string name="share_item">• %1$s: %2$s kkal</string>
+  <string name="share_footer">Dicatat dengan KaloriKu</string>
+  <string name="meal_missing">Catatan ini sudah tidak ada.</string>
+
+  <!-- Settings -->
+  <string name="title_settings">Pengaturan</string>
+  <string name="settings_target_title">Target harian</string>
+  <string name="settings_kcal_label">Kalori per hari (kkal)</string>
+  <string name="settings_kcal_hint">Antara 1.000 dan 5.000 kkal.</string>
+  <string name="settings_kcal_error">Isi angka antara 1.000 dan 5.000.</string>
+  <string name="settings_goal_label">Tujuan</string>
+  <string name="goal_lose">Turun BB</string>
+  <string name="goal_keep">Jaga BB</string>
+  <string name="goal_gain">Naik BB</string>
+  <string name="settings_goal_hint">Memilih tujuan mengisi angka kalori di atas.</string>
+  <string name="settings_saved">Pengaturan disimpan</string>
 </resources>

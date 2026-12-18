@@ -27,16 +27,16 @@ import java.io.IOException
  */
 class NougateAnalyzer(
   private val client: OkHttpClient,
-  private val baseUrl: () -> String,
-  private val model: () -> String,
+  private val baseUrl: String,
+  private val model: String,
   private val apiKey: String,
   private val encodeBase64: (ByteArray) -> String = { Base64.encodeToString(it, Base64.NO_WRAP) },
 ) : FoodAnalyzer {
 
   override suspend fun analyze(jpeg: ByteArray): Analysis = withContext(Dispatchers.IO) {
-    val url = baseUrl().trimEnd('/') + "/chat/completions"
+    val url = baseUrl.trimEnd('/') + "/chat/completions"
     val body = requestBody(encodeBase64(jpeg)).toString()
-    Timber.d("POST %s model=%s image=%d bytes", url, model(), jpeg.size)
+    Timber.d("POST %s model=%s image=%d bytes", url, model, jpeg.size)
     val request = Request.Builder()
       .url(url)
       .header("Authorization", "Bearer $apiKey")
@@ -66,7 +66,7 @@ class NougateAnalyzer(
   }
 
   internal fun requestBody(base64Jpeg: String): JsonObject = buildJsonObject {
-    put("model", model())
+    put("model", model)
     // Hidden reasoning counts against max_tokens: below ~2000 the visible answer can come back empty.
     put("max_tokens", MAX_TOKENS)
     putJsonArray("messages") {
@@ -90,9 +90,12 @@ class NougateAnalyzer(
     private val JSON = "application/json".toMediaType()
     private val parser = Json { ignoreUnknownKeys = true }
     const val MAX_TOKENS = 2500
-    const val PROMPT = "Identify each food item in this photo and estimate its portion and calories. " +
-      "Answer ONLY JSON: {\"items\":[{\"name\":\"(Indonesian)\",\"portion\":\"\",\"kcal\":0,\"protein_g\":0," +
-      "\"carbs_g\":0,\"fat_g\":0}],\"total_kcal\":0,\"confidence\":\"low|medium|high\"}. " +
+    const val PROMPT = "Identify each food item in this photo and estimate its portion, calories and macronutrients. " +
+      "Answer ONLY JSON, no other text: {\"items\":[{\"name\":\"(Indonesian)\"," +
+      "\"description\":\"1-2 sentences in Indonesian: what it is and where its calories come from\"," +
+      "\"tags\":[\"1 to 3 short Indonesian tags, e.g. Digoreng, Sumber protein, Serat, Karbo tinggi\"]," +
+      "\"portion\":\"(Indonesian, e.g. 1 piring, 2 potong, ±150 g)\",\"kcal\":0,\"protein_g\":0,\"carbs_g\":0,\"fat_g\":0}]," +
+      "\"total_kcal\":0,\"confidence\":\"low|medium|high\"}. " +
       "If there is no food in the photo, answer {\"items\":[],\"total_kcal\":0,\"confidence\":\"low\"}."
 
     /** choices[0].message.content of a chat completion; content may be a string or a list of text parts. */

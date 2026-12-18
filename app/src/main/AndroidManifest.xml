@@ -3,10 +3,14 @@
 
   <uses-permission android:name="android.permission.INTERNET" />
 
-  <!-- The camera app answering ACTION_IMAGE_CAPTURE must be visible to this app (Android 11+ package visibility). -->
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+  <!-- The gallery app answering ACTION_GET_CONTENT must be visible to this app (package visibility). -->
   <queries>
     <intent>
-      <action android:name="android.media.action.IMAGE_CAPTURE" />
+      <action android:name="android.intent.action.GET_CONTENT" />
+      <data android:mimeType="image/*" />
     </intent>
   </queries>
 
@@ -27,16 +31,8 @@
     </activity>
     <activity android:name=".ui.CaptureActivity" android:exported="false" android:parentActivityName=".ui.MainActivity" />
     <activity android:name=".ui.ResultActivity" android:exported="false" android:parentActivityName=".ui.CaptureActivity" />
-    <activity android:name=".ui.HistoryActivity" android:exported="false" android:parentActivityName=".ui.MainActivity" />
-    <activity android:name=".ui.DetailActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+    <activity android:name=".ui.HistoryActivity" android:exported="false" android:launchMode="singleTop" android:parentActivityName=".ui.MainActivity" />
+    <activity android:name=".ui.DetailActivity" android:exported="false" />
     <activity android:name=".ui.SettingsActivity" android:exported="false" android:parentActivityName=".ui.MainActivity" android:windowSoftInputMode="adjustResize" />
-
-    <provider
-      android:name="androidx.core.content.FileProvider"
-      android:authorities="${applicationId}.files"
-      android:exported="false"
-      android:grantUriPermissions="true">
-      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
-    </provider>
   </application>
 </manifest>

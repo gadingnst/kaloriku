@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bar of the inner screens: back, a centred title, and one optional action. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:paddingStart="20dp"
+  android:paddingTop="18dp"
+  android:paddingEnd="20dp"
+  android:paddingBottom="6dp">
+
+  <ImageButton
+    android:id="@+id/back"
+    style="@style/IconButton"
+    android:contentDescription="@string/action_back"
+    android:src="@drawable/ic_back" />
+
+  <TextView
+    android:id="@+id/title"
+    style="@style/Text.Bar"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center" />
+
+  <ImageButton
+    android:id="@+id/action"
+    style="@style/IconButton"
+    android:layout_gravity="end"
+    android:visibility="gone" />
+</FrameLayout>

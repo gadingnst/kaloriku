@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bar of both tabs: Today, the raised camera button, History. The top 26dp only carry the button. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:id="@+id/bottomNav"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:layout_gravity="bottom">
+
+  <LinearLayout
+    android:id="@+id/navBar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="26dp"
+    android:background="@drawable/bg_nav"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+
+    <LinearLayout
+      android:id="@+id/navToday"
+      android:layout_width="0dp"
+      android:layout_height="76dp"
+      android:layout_weight="1"
+      android:background="?attr/selectableItemBackgroundBorderless"
+      android:gravity="center"
+      android:orientation="vertical">
+
+      <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:duplicateParentState="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_home"
+        app:tint="@color/nav_item" />
+
+      <TextView
+        android:id="@+id/navTodayLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:duplicateParentState="true"
+        android:text="@string/nav_today"
+        android:textColor="@color/nav_item"
+        android:textSize="12.5sp" />
+    </LinearLayout>
+
+    <Space
+      android:layout_width="0dp"
+      android:layout_height="76dp"
+      android:layout_weight="1" />
+
+    <LinearLayout
+      android:id="@+id/navHistory"
+      android:layout_width="0dp"
+      android:layout_height="76dp"
+      android:layout_weight="1"
+      android:background="?attr/selectableItemBackgroundBorderless"
+      android:gravity="center"
+      android:orientation="vertical">
+
+      <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:duplicateParentState="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chart"
+        app:tint="@color/nav_item" />
+
+      <TextView
+        android:id="@+id/navHistoryLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:duplicateParentState="true"
+        android:text="@string/nav_history"
+        android:textColor="@color/nav_item"
+        android:textSize="12.5sp" />
+    </LinearLayout>
+  </LinearLayout>
+
+  <com.google.android.material.floatingactionbutton.FloatingActionButton
+    android:id="@+id/navScan"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="top|center_horizontal"
+    android:contentDescription="@string/nav_scan"
+    android:src="@drawable/ic_camera"
+    app:backgroundTint="@color/primary"
+    app:elevation="6dp"
+    app:fabCustomSize="60dp"
+    app:maxImageSize="28dp"
+    app:shapeAppearanceOverlay="@style/Fab"
+    app:tint="@color/on_primary" />
+</FrameLayout>

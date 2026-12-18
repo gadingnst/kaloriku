@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/root"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:orientation="vertical">
+
+  <include
+    android:id="@+id/bar"
+    layout="@layout/view_top_bar" />
+
+  <androidx.core.widget.NestedScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="24dp">
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:clipToPadding="false"
+      android:orientation="vertical"
+      android:paddingStart="16dp"
+      android:paddingTop="8dp"
+      android:paddingEnd="16dp">
+
+      <LinearLayout
+        style="@style/Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+          style="@style/Text.CardTitle"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginBottom="10dp"
+          android:text="@string/settings_target_title" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginBottom="6dp"
+          android:labelFor="@+id/kcal"
+          android:text="@string/settings_kcal_label"
+          android:textColor="@color/ink"
+          android:textSize="15sp"
+          android:textStyle="bold" />
+
+        <EditText
+          android:id="@+id/kcal"
+          android:layout_width="match_parent"
+          android:layout_height="50dp"
+          android:background="@drawable/bg_input"
+          android:imeOptions="actionDone"
+          android:importantForAutofill="no"
+          android:inputType="number"
+          android:maxLength="6"
+          android:paddingStart="14dp"
+          android:paddingEnd="14dp"
+          android:textColor="@color/ink"
+          android:textSize="16sp" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="4dp"
+          android:text="@string/settings_kcal_hint"
+          android:textColor="@color/muted"
+          android:textSize="13.5sp" />
+
+        <TextView
+          android:id="@+id/kcalError"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="4dp"
+          android:accessibilityLiveRegion="polite"
+          android:text="@string/settings_kcal_error"
+          android:textColor="@color/error"
+          android:textSize="13.5sp"
+          android:visibility="gone" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="14dp"
+          android:layout_marginBottom="6dp"
+          android:text="@string/settings_goal_label"
+          android:textColor="@color/ink"
+          android:textSize="15sp"
+          android:textStyle="bold" />
+
+        <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:baselineAligned="false"
+          android:orientation="horizontal">
+
+          <TextView
+            android:id="@+id/goalLose"
+            style="@style/GoalButton"
+            android:layout_marginEnd="3dp"
+            android:text="@string/goal_lose" />
+
+          <TextView
+            android:id="@+id/goalKeep"
+            style="@style/GoalButton"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:text="@string/goal_keep" />
+
+          <TextView
+            android:id="@+id/goalGain"
+            style="@style/GoalButton"
+            android:layout_marginStart="3dp"
+            android:text="@string/goal_gain" />
+        </LinearLayout>
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="6dp"
+          android:text="@string/settings_goal_hint"
+          android:textColor="@color/muted"
+          android:textSize="13.5sp" />
+      </LinearLayout>
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/save"
+        style="@style/Button.Primary"
+        android:layout_marginTop="14dp"
+        android:text="@string/action_save" />
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+</LinearLayout>

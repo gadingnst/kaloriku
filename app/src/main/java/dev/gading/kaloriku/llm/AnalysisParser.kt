@@ -14,6 +14,7 @@ import kotlin.math.roundToInt
  */
 object AnalysisParser {
   private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+  private const val MAX_TAGS = 4
 
   fun parse(text: String?): Analysis {
     if (text.isNullOrBlank()) throw AnalysisException("Model tidak memberi jawaban")
@@ -31,6 +32,11 @@ object AnalysisParser {
         if (name.isEmpty()) return@mapNotNull null
         FoodItem(
           name = name,
+          description = item.string("description")?.trim().orEmpty(),
+          tags = (item["tags"] as? JsonArray).orEmpty()
+            .mapNotNull { (it as? JsonPrimitive)?.contentOrNull?.trim()?.takeIf(String::isNotEmpty) }
+            .distinct()
+            .take(MAX_TAGS),
           portion = item.string("portion")?.trim().orEmpty(),
           kcal = item.number("kcal")?.roundToInt()?.coerceAtLeast(0) ?: 0,
           proteinG = item.number("protein_g")?.coerceAtLeast(0.0) ?: 0.0,
@@ -38,9 +44,9 @@ object AnalysisParser {
           fatG = item.number("fat_g")?.coerceAtLeast(0.0) ?: 0.0,
         )
       }
-    val total = root.number("total_kcal")?.roundToInt()?.takeIf { it > 0 } ?: items.sumOf { it.kcal }
-    val confidence = root.string("confidence")?.lowercase()?.takeIf { it in setOf("low", "medium", "high") } ?: "low"
-    return Analysis(items, total, confidence)
+    // The items are what the screen shows and sums; the model's own total only stands in when it gave no numbers.
+    val total = items.sumOf { it.kcal }.takeIf { it > 0 } ?: root.number("total_kcal")?.roundToInt()?.coerceAtLeast(0) ?: 0
+    return Analysis(items, total, Confidence.of(root.string("confidence")))
   }
 
   /** The text between the first `{` and the last `}`, after any ``` fence is removed. */

@@ -9,6 +9,7 @@ import androidx.exifinterface.media.ExifInterface
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.InputStream
 import java.util.UUID
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -25,19 +26,22 @@ class PhotoStore(private val context: Context) {
 
   /** Decodes [uri], fixes its rotation, downscales it and saves it as JPEG. Returns the saved file. */
   suspend fun importPhoto(uri: Uri): File = withContext(Dispatchers.IO) {
-    val resolver = context.contentResolver
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-      ?: throw IllegalArgumentException("Cannot open $uri")
+    open(uri).use { BitmapFactory.decodeStream(it, null, bounds) }
     val decode = BitmapFactory.Options().apply { inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight) }
-    val bitmap = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, decode) }
+    val bitmap = open(uri).use { BitmapFactory.decodeStream(it, null, decode) }
       ?: throw IllegalArgumentException("Not an image: $uri")
-    val rotation = resolver.openInputStream(uri)?.use { ExifInterface(it).rotationDegrees } ?: 0
+    val rotation = open(uri).use { ExifInterface(it).rotationDegrees }
     val scaled = scaleAndRotate(bitmap, rotation)
     val out = File(dir, "${UUID.randomUUID()}.jpg")
     out.outputStream().use { scaled.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, it) }
     out
   }
+
+  /** The camera's own file is read directly; a gallery pick comes as a content:// Uri for the resolver. */
+  private fun open(uri: Uri): InputStream =
+    if (uri.scheme == "file") File(requireNotNull(uri.path)).inputStream()
+    else context.contentResolver.openInputStream(uri) ?: throw IllegalArgumentException("Cannot open $uri")
 
   private fun scaleAndRotate(source: Bitmap, rotation: Int): Bitmap {
     val (w, h) = targetSize(source.width, source.height)

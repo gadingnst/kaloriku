@@ -1,12 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="brand_green">#2E7D4F</color>
-  <color name="brand_green_container">#B4F1C8</color>
-  <color name="brand_on_green_container">#00210F</color>
-  <color name="brand_orange">#E07A1F</color>
-  <color name="brand_orange_container">#FFDCC2</color>
-  <color name="brand_on_orange_container">#2E1500</color>
-  <color name="surface_light">#F6FBF4</color>
-  <color name="surface_dark">#101510</color>
-  <color name="over_target">#BA1A1A</color>
+  <!-- The palette of docs/mockup/style.css. -->
+  <color name="bg">#F3F6F1</color>
+  <color name="surface">#FFFFFF</color>
+  <color name="ink">#17211B</color>
+  <color name="muted">#5C6B61</color>
+  <color name="line">#E2E8DF</color>
+  <color name="primary">#1F7A4D</color>
+  <color name="on_primary">#FFFFFF</color>
+  <color name="primary_soft">#E3F2E9</color>
+  <color name="accent">#F2994A</color>
+  <color name="accent_soft">#FDEEDD</color>
+  <color name="accent_ink">#9A5414</color>
+  <color name="protein">#3B6FD4</color>
+  <color name="carbs">#D79B1E</color>
+  <color name="fat">#C2554A</color>
+  <color name="protein_soft">#E6EDFA</color>
+  <color name="protein_ink">#2A55A8</color>
+  <color name="carbs_soft">#F8EFD8</color>
+  <color name="carbs_ink">#7A560A</color>
+  <color name="fat_soft">#F7E3E1</color>
+  <color name="fat_ink">#9B3B32</color>
+  <color name="tag_bg">#EEF1EC</color>
+  <color name="error">#B3261E</color>
+  <color name="viewfinder">#3D4A40</color>
+  <color name="frame">#D9FFFFFF</color>
 </resources>

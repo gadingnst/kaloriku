@@ -1,17 +1,181 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <style name="Theme.KaloriKu" parent="Theme.Material3.DayNight.NoActionBar">
-    <item name="colorPrimary">@color/brand_green</item>
-    <item name="colorOnPrimary">#FFFFFF</item>
-    <item name="colorPrimaryContainer">@color/brand_green_container</item>
-    <item name="colorOnPrimaryContainer">@color/brand_on_green_container</item>
-    <item name="colorSecondary">@color/brand_orange</item>
-    <item name="colorSecondaryContainer">@color/brand_orange_container</item>
-    <item name="colorOnSecondaryContainer">@color/brand_on_orange_container</item>
-    <item name="colorTertiary">@color/brand_orange</item>
-    <item name="android:colorBackground">@color/surface_light</item>
-    <item name="colorSurface">@color/surface_light</item>
-    <item name="android:statusBarColor">@color/surface_light</item>
-    <item name="android:windowLightStatusBar">true</item>
+  <style name="Theme.KaloriKu" parent="Theme.Material3.Light.NoActionBar">
+    <item name="colorPrimary">@color/primary</item>
+    <item name="colorOnPrimary">@color/on_primary</item>
+    <item name="colorPrimaryContainer">@color/primary_soft</item>
+    <item name="colorOnPrimaryContainer">@color/primary</item>
+    <item name="colorSecondary">@color/accent</item>
+    <item name="colorSecondaryContainer">@color/accent_soft</item>
+    <item name="colorOnSecondaryContainer">@color/accent_ink</item>
+    <item name="colorError">@color/error</item>
+    <item name="colorSurface">@color/surface</item>
+    <item name="colorOnSurface">@color/ink</item>
+    <item name="colorOnSurfaceVariant">@color/muted</item>
+    <item name="colorOutline">@color/line</item>
+    <item name="android:colorBackground">@color/bg</item>
+    <item name="android:windowBackground">@color/bg</item>
+    <item name="android:textColorPrimary">@color/ink</item>
+    <item name="android:textColorSecondary">@color/muted</item>
+  </style>
+
+  <style name="Card">
+    <item name="android:background">@drawable/bg_card</item>
+    <item name="android:padding">16dp</item>
+    <item name="android:elevation">1dp</item>
+    <item name="android:orientation">vertical</item>
+  </style>
+
+  <style name="Text" />
+
+  <style name="Text.Screen">
+    <item name="android:textSize">22sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textColor">@color/ink</item>
+  </style>
+
+  <style name="Text.Bar">
+    <item name="android:textSize">18sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textColor">@color/ink</item>
+  </style>
+
+  <style name="Text.CardTitle">
+    <item name="android:textSize">16sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textColor">@color/ink</item>
+  </style>
+
+  <style name="Text.Body">
+    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">@color/ink</item>
+  </style>
+
+  <style name="Text.Strong">
+    <item name="android:textSize">16sp</item>
+    <item name="android:textColor">@color/ink</item>
+    <item name="android:fontFamily">sans-serif-medium</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+
+  <style name="Text.Small">
+    <item name="android:textSize">14sp</item>
+    <item name="android:textColor">@color/muted</item>
+  </style>
+
+  <style name="Chip">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:paddingStart">10dp</item>
+    <item name="android:paddingEnd">10dp</item>
+    <item name="android:paddingTop">3dp</item>
+    <item name="android:paddingBottom">3dp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:background">@drawable/bg_pill</item>
+    <item name="android:backgroundTint">@color/primary_soft</item>
+    <item name="android:textColor">@color/primary</item>
+  </style>
+
+  <style name="Chip.Tag">
+    <item name="android:textStyle">normal</item>
+    <item name="android:backgroundTint">@color/tag_bg</item>
+    <item name="android:textColor">@color/ink</item>
+  </style>
+
+  <style name="IconButton">
+    <item name="android:layout_width">44dp</item>
+    <item name="android:layout_height">44dp</item>
+    <item name="android:background">@drawable/bg_icon_button</item>
+    <item name="android:elevation">1dp</item>
+    <item name="android:scaleType">center</item>
+    <item name="tint">@color/ink</item>
+  </style>
+
+  <style name="Button" parent="Widget.Material3.Button">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">52dp</item>
+    <item name="android:insetTop">0dp</item>
+    <item name="android:insetBottom">0dp</item>
+    <item name="android:textSize">16sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="cornerRadius">16dp</item>
+    <item name="iconGravity">textStart</item>
+    <item name="iconSize">22dp</item>
+    <item name="iconPadding">8dp</item>
+  </style>
+
+  <style name="Button.Primary">
+    <item name="backgroundTint">@color/primary</item>
+    <item name="android:textColor">@color/on_primary</item>
+    <item name="iconTint">@color/on_primary</item>
+  </style>
+
+  <style name="Button.Ghost" parent="Widget.Material3.Button.OutlinedButton">
+    <item name="android:layout_width">match_parent</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:minHeight">52dp</item>
+    <item name="android:insetTop">0dp</item>
+    <item name="android:insetBottom">0dp</item>
+    <item name="android:textSize">16sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="cornerRadius">16dp</item>
+    <item name="iconGravity">textStart</item>
+    <item name="iconSize">22dp</item>
+    <item name="iconPadding">8dp</item>
+    <item name="backgroundTint">@color/surface</item>
+    <item name="strokeColor">@color/line</item>
+    <item name="strokeWidth">1dp</item>
+    <item name="android:textColor">@color/ink</item>
+    <item name="iconTint">@color/ink</item>
+  </style>
+
+  <style name="Button.Stepper" parent="Widget.Material3.Button.OutlinedButton">
+    <item name="android:layout_width">44dp</item>
+    <item name="android:layout_height">44dp</item>
+    <item name="android:minWidth">0dp</item>
+    <item name="android:minHeight">0dp</item>
+    <item name="android:insetTop">0dp</item>
+    <item name="android:insetBottom">0dp</item>
+    <item name="android:padding">0dp</item>
+    <item name="android:textSize">20sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:letterSpacing">0</item>
+    <item name="cornerRadius">12dp</item>
+    <item name="backgroundTint">@color/surface</item>
+    <item name="strokeColor">@color/line</item>
+    <item name="strokeWidth">1dp</item>
+    <item name="android:textColor">@color/ink</item>
+  </style>
+
+  <style name="GoalButton">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">46dp</item>
+    <item name="android:layout_weight">1</item>
+    <item name="android:gravity">center</item>
+    <item name="android:background">@drawable/bg_goal</item>
+    <item name="android:textColor">@color/goal_text</item>
+    <item name="android:textSize">14.5sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:clickable">true</item>
+    <item name="android:focusable">true</item>
+  </style>
+
+  <style name="Fab" parent="">
+    <item name="cornerSize">20dp</item>
+    <item name="cornerFamily">rounded</item>
+  </style>
+
+  <style name="Rounded14" parent="">
+    <item name="cornerSize">14dp</item>
+    <item name="cornerFamily">rounded</item>
+  </style>
+
+  <style name="Rounded24" parent="">
+    <item name="cornerSize">24dp</item>
+    <item name="cornerFamily">rounded</item>
   </style>
 </resources>

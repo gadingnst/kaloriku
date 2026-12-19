@@ -1,0 +1,5 @@
+# Copy to local.properties (gitignored) and fill in.
+sdk.dir=/path/to/Android/sdk
+# OpenAI-compatible endpoint that serves a vision model (ends before /chat/completions).
+nougate.url=https://llm.example.com/v1
+nougate.key=your-api-key

@@ -8,7 +8,8 @@ plugins {
   id("com.google.devtools.ksp")
 }
 
-// The Nougate key comes from local.properties (gitignored), never from the repository.
+// The LLM gateway's address and key come from local.properties (gitignored), never from the repository.
+// See local.properties.example. Without them the app builds, and analysis fails with a readable error.
 val localProps = Properties().apply {
   val file = rootProject.file("local.properties")
   if (file.exists()) file.inputStream().use { load(it) }
@@ -26,7 +27,7 @@ android {
     versionName = "1.0"
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     buildConfigField("String", "NOUGATE_API_KEY", "\"${localProps.getProperty("nougate.key", "")}\"")
-    buildConfigField("String", "NOUGATE_BASE_URL", "\"https://llm.example.com/v1\"")
+    buildConfigField("String", "NOUGATE_BASE_URL", "\"${localProps.getProperty("nougate.url", "https://llm.example.com/v1")}\"")
     buildConfigField("String", "NOUGATE_MODEL", "\"claudecode:claude-haiku-5-5\"")
   }
 

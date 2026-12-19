@@ -10,7 +10,7 @@ daily target, with a 7-day history.
 
 **Where the intelligence comes from (soal 2, case study: Artificial Intelligence).** Recognising the food and
 estimating portion, calories and macros is done by Claude Haiku 5.5, a vision language model by Anthropic, reached
-through Nougate, an OpenAI-compatible gateway on the home network (`https://llm.example.com/v1`). The app
+through Nougate, an OpenAI-compatible gateway on the home network (its address is `nougate.url` in `local.properties`). The app
 itself does not recognise anything: it downscales the photo, sends it with a prompt asking for JSON, reads the answer
 defensively, and does the portion arithmetic and the log. The numbers are the model's estimates, and the screen says
 so.
@@ -32,7 +32,7 @@ so.
 
 ## Tests and results
 
-Run from the repository root, with `local.properties` holding `sdk.dir` and `nougate.key`.
+Run from the repository root, with `local.properties` holding `sdk.dir`, `nougate.url` and `nougate.key` (copy `local.properties.example`).
 
 | Command | What runs | Result (2026-12-18) |
 |---|---|---|
